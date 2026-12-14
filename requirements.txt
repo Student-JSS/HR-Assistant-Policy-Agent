@@ -1,0 +1,24 @@
+langchain
+langchain-core
+langchain-community
+
+python-dotenv
+
+
+#llm provider 
+langchain-groq
+langchain-openai
+portkey-ai
+langchain-text-splitters
+openevals
+
+#vector-store
+faiss-cpu
+
+#notebook
+jupyter
+ipykernel
+
+
+#web app
+streamlit

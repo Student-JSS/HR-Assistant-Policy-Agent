@@ -1,0 +1,13 @@
+2026-12-14 22:36:58,158 | INFO | hr_assistant.pipeline | Building FAISS index from scratch
+2026-12-14 22:36:58,158 | INFO | hr_assistant.document_loader | Loading document from 'data\hr_policy.txt'
+2026-12-14 22:36:58,159 | INFO | hr_assistant.document_loader | Loaded 1 document(s)
+2026-12-14 22:36:58,159 | INFO | hr_assistant.splitter | Split document(s) into 9 chunk(s)
+2026-12-14 22:36:58,159 | INFO | hr_assistant.vector_store | Embedding 9 chunk(s) and building FAISS index at 'vectorstore\hr_policy_faiss'...
+2026-12-14 22:36:58,159 | INFO | hr_assistant.embeddings | Initializing embeddings model 'jina-embeddings-v2-base-en'
+2026-12-14 22:36:59,538 | INFO | faiss.loader | Loading faiss with AVX2 support.
+2026-12-14 22:36:59,540 | INFO | faiss.loader | Could not load library with AVX2 support due to:
+ModuleNotFoundError("No module named 'faiss.swigfaiss_avx2'")
+2026-12-14 22:36:59,540 | INFO | faiss.loader | Loading faiss.
+2026-12-14 22:36:59,577 | INFO | faiss.loader | Successfully loaded faiss.
+2026-12-14 22:36:59,591 | INFO | hr_assistant.vector_store | Saved FAISS index to 'vectorstore\hr_policy_faiss'
+2026-12-14 22:36:59,591 | INFO | hr_assistant.vector_store | Creating retriever with top_k=2

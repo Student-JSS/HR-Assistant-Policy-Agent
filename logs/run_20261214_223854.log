@@ -1,0 +1,102 @@
+2026-12-14 22:46:03,664 | INFO | hr_assistant.pipeline | Building HR assistant...
+2026-12-14 22:46:03,665 | INFO | hr_assistant.tracing | LangSmith tracing is OFF (set LANGSMITH_TRACING=true in .env to enable)
+2026-12-14 22:46:03,666 | INFO | hr_assistant.pipeline | FAISS index already exists, reusing it
+2026-12-14 22:46:03,666 | INFO | hr_assistant.vector_store | Loading existing FAISS index from 'vectorstore\hr_policy_faiss'
+2026-12-14 22:46:03,666 | INFO | hr_assistant.embeddings | Initializing embeddings model 'jina-embeddings-v2-base-en'
+2026-12-14 22:46:03,677 | INFO | faiss.loader | Loading faiss with AVX2 support.
+2026-12-14 22:46:03,678 | INFO | faiss.loader | Could not load library with AVX2 support due to:
+ModuleNotFoundError("No module named 'faiss.swigfaiss_avx2'")
+2026-12-14 22:46:03,681 | INFO | faiss.loader | Loading faiss.
+2026-12-14 22:46:03,783 | INFO | faiss.loader | Successfully loaded faiss.
+2026-12-14 22:46:03,810 | INFO | hr_assistant.vector_store | Creating retriever with top_k=3
+2026-12-14 22:46:03,818 | INFO | hr_assistant.llm | Initializing LLM directly via Groq (PORTKEY_API_KEY not set)
+2026-12-14 22:46:03,907 | INFO | hr_assistant.agent | Creating HR agent with 1 tool(s)
+2026-12-14 22:46:03,916 | INFO | hr_assistant.agent | HR agent ready
+2026-12-14 22:46:03,916 | INFO | hr_assistant.pipeline | HR assistant is ready to take questions
+2026-12-14 22:46:03,918 | INFO | hr_assistant.pipeline | User question: How many paid annual leave days do I get?
+2026-12-14 22:46:04,134 | INFO | httpx | HTTP Request: POST https://api.groq.com/openai/v1/chat/completions "HTTP/1.1 429 Too Many Requests"
+2026-12-14 22:46:04,135 | INFO | groq._base_client | Retrying request to /openai/v1/chat/completions in 2.000000 seconds
+2026-12-14 22:46:06,185 | INFO | httpx | HTTP Request: POST https://api.groq.com/openai/v1/chat/completions "HTTP/1.1 429 Too Many Requests"
+2026-12-14 22:46:06,185 | INFO | groq._base_client | Retrying request to /openai/v1/chat/completions in 20.000000 seconds
+2026-12-14 22:46:26,556 | INFO | httpx | HTTP Request: POST https://api.groq.com/openai/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-14 22:46:27,072 | INFO | httpx | HTTP Request: POST https://api.groq.com/openai/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-14 22:46:27,075 | INFO | hr_assistant.tools | search_hr_policy called with query: paid annual leave days
+2026-12-14 22:46:27,636 | INFO | hr_assistant.tools | Found 3 matching chunk(s)
+2026-12-14 22:46:27,932 | INFO | httpx | HTTP Request: POST https://api.groq.com/openai/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-14 22:46:27,934 | INFO | hr_assistant.pipeline | Final answer: You’re entitled to **20 days of paid annual leave per calendar year** as a full‑time employee.
+2026-12-14 22:46:27,974 | INFO | httpx | HTTP Request: POST https://api.groq.com/openai/v1/chat/completions "HTTP/1.1 429 Too Many Requests"
+2026-12-14 22:46:27,975 | INFO | groq._base_client | Retrying request to /openai/v1/chat/completions in 20.000000 seconds
+2026-12-14 22:46:48,234 | INFO | httpx | HTTP Request: POST https://api.groq.com/openai/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-14 22:47:00,071 | INFO | hr_assistant.pipeline | User question: What is the work from home policy?
+2026-12-14 22:47:00,145 | INFO | httpx | HTTP Request: POST https://api.groq.com/openai/v1/chat/completions "HTTP/1.1 429 Too Many Requests"
+2026-12-14 22:47:00,146 | INFO | groq._base_client | Retrying request to /openai/v1/chat/completions in 20.000000 seconds
+2026-12-14 22:47:20,414 | INFO | httpx | HTTP Request: POST https://api.groq.com/openai/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-14 22:47:20,932 | INFO | httpx | HTTP Request: POST https://api.groq.com/openai/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-14 22:47:20,950 | INFO | hr_assistant.tools | search_hr_policy called with query: work from home policy
+2026-12-14 22:47:29,843 | INFO | hr_assistant.tools | Found 3 matching chunk(s)
+2026-12-14 22:47:30,484 | INFO | httpx | HTTP Request: POST https://api.groq.com/openai/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-14 22:47:30,487 | INFO | hr_assistant.pipeline | Final answer: **Work‑From‑Home (WFH) Policy**
+
+- **Eligibility & Limits**  
+  - Employees may work from home **up to 2 days per week** with manager approval.  
+  - A **fully remote** arrangement (working from home all days) requires written approval from the department head.
+
+- **Availability**  
+  - While working from home, you must be reachable during the core hours of **10 AM to 4 PM**.
+
+- **Other Notes**  
+  - Any required equipment or internet expenses for official work can be reimbursed (see the reimbursement policy for details).  
+
+If you need to request WFH days or want to apply for a fully remote setup, please submit the request to your manager and keep the department head informed. Let me know if you need help with the request process!
+2026-12-14 22:47:30,556 | INFO | httpx | HTTP Request: POST https://api.groq.com/openai/v1/chat/completions "HTTP/1.1 429 Too Many Requests"
+2026-12-14 22:47:30,556 | INFO | groq._base_client | Retrying request to /openai/v1/chat/completions in 20.000000 seconds
+2026-12-14 22:47:51,101 | INFO | httpx | HTTP Request: POST https://api.groq.com/openai/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-14 22:49:21,271 | INFO | hr_assistant.pipeline | Building HR assistant...
+2026-12-14 22:49:21,271 | INFO | hr_assistant.tracing | LangSmith tracing is OFF (set LANGSMITH_TRACING=true in .env to enable)
+2026-12-14 22:49:21,272 | INFO | hr_assistant.pipeline | FAISS index already exists, reusing it
+2026-12-14 22:49:21,272 | INFO | hr_assistant.vector_store | Loading existing FAISS index from 'vectorstore\hr_policy_faiss'
+2026-12-14 22:49:21,272 | INFO | hr_assistant.embeddings | Initializing embeddings model 'jina-embeddings-v2-base-en'
+2026-12-14 22:49:21,273 | INFO | hr_assistant.vector_store | Creating retriever with top_k=3
+2026-12-14 22:49:21,276 | INFO | hr_assistant.llm | Initializing LLM directly via Groq (PORTKEY_API_KEY not set)
+2026-12-14 22:49:21,325 | INFO | hr_assistant.agent | Creating HR agent with 1 tool(s)
+2026-12-14 22:49:21,331 | INFO | hr_assistant.agent | HR agent ready
+2026-12-14 22:49:21,331 | INFO | hr_assistant.pipeline | HR assistant is ready to take questions
+2026-12-14 23:46:49,869 | INFO | hr_assistant.pipeline | User question: what is langchain?
+2026-12-14 23:46:55,713 | INFO | httpx | HTTP Request: POST https://api.groq.com/openai/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-14 23:46:56,747 | INFO | httpx | HTTP Request: POST https://api.groq.com/openai/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-14 23:46:56,759 | INFO | hr_assistant.pipeline | Final answer: I’m sorry, but I don’t have information on that.
+2026-12-14 23:46:56,817 | INFO | httpx | HTTP Request: POST https://api.groq.com/openai/v1/chat/completions "HTTP/1.1 429 Too Many Requests"
+2026-12-14 23:46:56,818 | INFO | groq._base_client | Retrying request to /openai/v1/chat/completions in 46.000000 seconds
+2026-12-14 23:47:42,895 | INFO | httpx | HTTP Request: POST https://api.groq.com/openai/v1/chat/completions "HTTP/1.1 429 Too Many Requests"
+2026-12-14 23:47:42,896 | INFO | groq._base_client | Retrying request to /openai/v1/chat/completions in 3.000000 seconds
+2026-12-14 23:47:46,141 | INFO | httpx | HTTP Request: POST https://api.groq.com/openai/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-14 23:48:00,176 | INFO | hr_assistant.pipeline | User question: What is the notice period during probation?
+2026-12-14 23:48:00,249 | INFO | httpx | HTTP Request: POST https://api.groq.com/openai/v1/chat/completions "HTTP/1.1 413 Payload Too Large"
+2026-12-14 23:48:16,671 | INFO | hr_assistant.pipeline | User question: What is the work from home policy?
+2026-12-14 23:48:16,942 | INFO | httpx | HTTP Request: POST https://api.groq.com/openai/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-14 23:48:17,225 | INFO | httpx | HTTP Request: POST https://api.groq.com/openai/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-14 23:48:17,232 | INFO | hr_assistant.tools | search_hr_policy called with query: work from home policy
+2026-12-14 23:48:17,869 | INFO | hr_assistant.tools | Found 3 matching chunk(s)
+2026-12-14 23:48:18,522 | INFO | httpx | HTTP Request: POST https://api.groq.com/openai/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-14 23:48:18,525 | INFO | hr_assistant.pipeline | Final answer: **Work‑From‑Home (WFH) Policy**
+
+| Item | Details |
+|------|---------|
+| **Eligibility** | All employees may work from home. |
+| **Maximum Days** | Up to **2 days per week**. |
+| **Approval** | Must be approved by the employee’s manager. |
+| **Fully Remote** | Requires written approval from the department head. |
+| **Availability** | Employees must be reachable during core hours: **10 AM – 4 PM**. |
+
+*If you need to work from home more than the allowed days or want a fully remote arrangement, please discuss it with your manager and, if necessary, obtain written approval from your department head.*
+2026-12-14 23:48:19,145 | INFO | httpx | HTTP Request: POST https://api.groq.com/openai/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-14 23:48:34,388 | INFO | hr_assistant.pipeline | User question: What is the notice period during probation?
+2026-12-14 23:48:34,731 | INFO | httpx | HTTP Request: POST https://api.groq.com/openai/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-14 23:48:35,312 | INFO | httpx | HTTP Request: POST https://api.groq.com/openai/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-14 23:48:35,316 | INFO | hr_assistant.tools | search_hr_policy called with query: notice period during probation
+2026-12-14 23:48:35,820 | INFO | hr_assistant.tools | Found 3 matching chunk(s)
+2026-12-14 23:48:36,339 | INFO | httpx | HTTP Request: POST https://api.groq.com/openai/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-14 23:48:36,343 | INFO | hr_assistant.pipeline | Final answer: During probation, the notice period is **15 days**.
+2026-12-14 23:48:36,387 | INFO | httpx | HTTP Request: POST https://api.groq.com/openai/v1/chat/completions "HTTP/1.1 429 Too Many Requests"
+2026-12-14 23:48:36,389 | INFO | groq._base_client | Retrying request to /openai/v1/chat/completions in 20.000000 seconds
+2026-12-14 23:48:56,777 | INFO | httpx | HTTP Request: POST https://api.groq.com/openai/v1/chat/completions "HTTP/1.1 200 OK"

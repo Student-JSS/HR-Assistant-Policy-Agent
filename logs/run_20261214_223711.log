@@ -1,0 +1,8 @@
+2026-12-14 22:37:14,380 | INFO | hr_assistant.pipeline | FAISS index already exists, reusing it
+2026-12-14 22:37:14,380 | INFO | hr_assistant.vector_store | Loading existing FAISS index from 'vectorstore\hr_policy_faiss'
+2026-12-14 22:37:14,380 | INFO | hr_assistant.embeddings | Initializing embeddings model 'jina-embeddings-v2-base-en'
+2026-12-14 22:37:14,382 | INFO | faiss.loader | Loading faiss with AVX2 support.
+2026-12-14 22:37:14,383 | INFO | faiss.loader | Could not load library with AVX2 support due to:
+ModuleNotFoundError("No module named 'faiss.swigfaiss_avx2'")
+2026-12-14 22:37:14,383 | INFO | faiss.loader | Loading faiss.
+2026-12-14 22:37:14,409 | INFO | faiss.loader | Successfully loaded faiss.

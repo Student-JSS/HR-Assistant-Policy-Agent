@@ -1,0 +1,39 @@
+2026-12-14 22:46:00,783 | INFO | __main__ | === CLI run started ===
+2026-12-14 22:46:00,783 | INFO | hr_assistant.pipeline | Building HR assistant...
+2026-12-14 22:46:00,784 | INFO | hr_assistant.tracing | LangSmith tracing is OFF (set LANGSMITH_TRACING=true in .env to enable)
+2026-12-14 22:46:00,784 | INFO | hr_assistant.pipeline | FAISS index already exists, reusing it
+2026-12-14 22:46:00,784 | INFO | hr_assistant.vector_store | Loading existing FAISS index from 'vectorstore\hr_policy_faiss'
+2026-12-14 22:46:00,784 | INFO | hr_assistant.embeddings | Initializing embeddings model 'jina-embeddings-v2-base-en'
+2026-12-14 22:46:00,790 | INFO | faiss.loader | Loading faiss with AVX2 support.
+2026-12-14 22:46:00,791 | INFO | faiss.loader | Could not load library with AVX2 support due to:
+ModuleNotFoundError("No module named 'faiss.swigfaiss_avx2'")
+2026-12-14 22:46:00,791 | INFO | faiss.loader | Loading faiss.
+2026-12-14 22:46:00,855 | INFO | faiss.loader | Successfully loaded faiss.
+2026-12-14 22:46:00,866 | INFO | hr_assistant.vector_store | Creating retriever with top_k=3
+2026-12-14 22:46:00,868 | INFO | hr_assistant.llm | Initializing LLM directly via Groq (PORTKEY_API_KEY not set)
+2026-12-14 22:46:00,902 | INFO | hr_assistant.agent | Creating HR agent with 1 tool(s)
+2026-12-14 22:46:00,907 | INFO | hr_assistant.agent | HR agent ready
+2026-12-14 22:46:00,907 | INFO | hr_assistant.pipeline | HR assistant is ready to take questions
+2026-12-14 22:46:00,907 | INFO | hr_assistant.pipeline | User question: How many paid annual leave days do I get?
+2026-12-14 22:46:01,254 | INFO | httpx | HTTP Request: POST https://api.groq.com/openai/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-14 22:46:01,686 | INFO | httpx | HTTP Request: POST https://api.groq.com/openai/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-14 22:46:01,693 | INFO | hr_assistant.tools | search_hr_policy called with query: How many paid annual leave days do I get?
+2026-12-14 22:46:02,285 | INFO | hr_assistant.tools | Found 3 matching chunk(s)
+2026-12-14 22:46:02,740 | INFO | httpx | HTTP Request: POST https://api.groq.com/openai/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-14 22:46:02,742 | INFO | hr_assistant.pipeline | Final answer: You’re entitled to **20 days of paid annual leave per calendar year**.  
+If you have any unused days, you can carry forward up to 5 of them to the next year.
+2026-12-14 22:46:03,016 | INFO | httpx | HTTP Request: POST https://api.groq.com/openai/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-14 22:46:03,017 | INFO | __main__ | === CLI run finished ===
+2026-12-14 22:46:03,017 | INFO | hr_assistant.pipeline | User question: What is the notice period during probation?
+2026-12-14 22:46:03,062 | INFO | httpx | HTTP Request: POST https://api.groq.com/openai/v1/chat/completions "HTTP/1.1 429 Too Many Requests"
+2026-12-14 22:46:03,064 | INFO | groq._base_client | Retrying request to /openai/v1/chat/completions in 3.000000 seconds
+2026-12-14 22:46:06,584 | INFO | httpx | HTTP Request: POST https://api.groq.com/openai/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-14 22:46:07,055 | INFO | httpx | HTTP Request: POST https://api.groq.com/openai/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-14 22:46:07,060 | INFO | hr_assistant.tools | search_hr_policy called with query: notice period during probation
+2026-12-14 22:46:07,845 | INFO | hr_assistant.tools | Found 3 matching chunk(s)
+2026-12-14 22:46:08,316 | INFO | httpx | HTTP Request: POST https://api.groq.com/openai/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-14 22:46:08,318 | INFO | hr_assistant.pipeline | Final answer: During your probationary period, the notice period required if you decide to resign is **15 days**.
+2026-12-14 22:46:08,364 | INFO | httpx | HTTP Request: POST https://api.groq.com/openai/v1/chat/completions "HTTP/1.1 429 Too Many Requests"
+2026-12-14 22:46:08,365 | INFO | groq._base_client | Retrying request to /openai/v1/chat/completions in 20.000000 seconds
+2026-12-14 22:46:28,436 | INFO | httpx | HTTP Request: POST https://api.groq.com/openai/v1/chat/completions "HTTP/1.1 429 Too Many Requests"
+2026-12-14 22:46:28,437 | INFO | groq._base_client | Retrying request to /openai/v1/chat/completions in 20.000000 seconds
