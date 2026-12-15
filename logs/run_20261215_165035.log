@@ -1,0 +1,16 @@
+2026-12-15 16:50:53,190 | INFO | hr_assistant.pipeline | Building HR assistant...
+2026-12-15 16:50:53,191 | INFO | hr_assistant.tracing | LangSmith tracing ENABLED - project 'None', traces at https://smith.langchain.com
+2026-12-15 16:53:03,770 | INFO | hr_assistant.pipeline | Building HR assistant...
+2026-12-15 16:53:03,771 | INFO | hr_assistant.tracing | LangSmith tracing ENABLED - project 'None', traces at https://smith.langchain.com
+2026-12-15 16:53:07,064 | INFO | hr_assistant.pipeline | Building Pinecone vector store from scratch
+2026-12-15 16:53:07,064 | INFO | hr_assistant.document_loader | Loading document from 'data\hr_policy.txt'
+2026-12-15 16:53:07,068 | INFO | hr_assistant.document_loader | Loaded 1 document(s)
+2026-12-15 16:53:07,069 | INFO | hr_assistant.splitter | Split document(s) into 9 chunk(s)
+2026-12-15 16:53:07,069 | INFO | hr_assistant.vector_store | Embedding 9 chunk(s) and uploading to Pinecone index 'hr-policy-index', namespace 'hr-policies'...
+2026-12-15 16:56:31,048 | INFO | hr_assistant.pipeline | Building HR assistant...
+2026-12-15 16:56:31,049 | INFO | hr_assistant.tracing | LangSmith tracing ENABLED - project 'None', traces at https://smith.langchain.com
+2026-12-15 16:56:33,864 | INFO | hr_assistant.pipeline | Building Pinecone vector store from scratch
+2026-12-15 16:56:33,865 | INFO | hr_assistant.document_loader | Loading document from 'data\hr_policy.txt'
+2026-12-15 16:56:33,865 | INFO | hr_assistant.document_loader | Loaded 1 document(s)
+2026-12-15 16:56:33,866 | INFO | hr_assistant.splitter | Split document(s) into 9 chunk(s)
+2026-12-15 16:56:33,866 | INFO | hr_assistant.vector_store | Embedding 9 chunk(s) and uploading to Pinecone index 'hr-policy-index', namespace 'hr-policies'...

@@ -32,21 +32,20 @@ def build_vector_store_for_document(
     file_path: str = config.DATA_FILE_PATH,
     force_rebuild: bool = False,
 ):
-    """Load + split + embed the document,
-    reusing the local FAISS index if we have one."""
+    """Load + split + embed the document, reusing Pinecone vectors when available."""
     if not force_rebuild and vector_store_exists():
-        print("Found an existing FAISS index, loading from disk (fast, no re-embedding).")
-        logger.info("FAISS index already exists, reusing it")
+        print("Found existing vectors in Pinecone, reusing them.")
+        logger.info("Pinecone namespace already contains vectors, reusing it")
         return load_vector_store()
 
-    print("Building FAISS index from scratch...")
-    logger.info("Building FAISS index from scratch")
+    print("Building Pinecone vector store from scratch...")
+    logger.info("Building Pinecone vector store from scratch")
     documents = load_document(file_path)
     chunks = split_into_chunks(documents)
     print(f"Loaded '{file_path}' and split it into {len(chunks)} chunks.")
 
     vector_store = build_vector_store(chunks)
-    print("FAISS vector store built and saved locally.")
+    print("Pinecone vector store built successfully.")
     return vector_store
     
 # data retreival    

@@ -1,1 +1,4 @@
 .env
+
+# Local FAISS backup / generated vector data
+vectorstore/

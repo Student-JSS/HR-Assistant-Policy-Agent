@@ -1,0 +1,1 @@
+2026-12-15 16:09:44,578 | INFO | hr_assistant.vector_store | Clearing Pinecone namespace 'hr-policy' in index 'hr-policy-assistant'

@@ -56,7 +56,7 @@ SUGGESTED_QUESTIONS = [
 
 @st.cache_resource(show_spinner="Starting HR Policy Assistant...")
 def get_agent():
-    """Build and cache the RAG agent (FAISS + LLM)."""
+    """Build and cache the RAG agent (Pinecone + LLM)."""
     return build_hr_assistant()
 
 
@@ -75,6 +75,8 @@ def missing_required_keys() -> list[str]:
         missing.append("GROQ_API_KEY")
     if not config.JINA_API_KEY:
         missing.append("JINA_API_KEY")
+    if not config.PINECONE_API_KEY:
+        missing.append("PINECONE_API_KEY")
     return missing
 
 

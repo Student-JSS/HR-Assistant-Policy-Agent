@@ -1,0 +1,1 @@
+2026-12-15 16:10:26,713 | INFO | hr_assistant.vector_store | Creating Pinecone index 'hr-policy-assistant' in aws/us-east-1

@@ -13,7 +13,9 @@ langchain-text-splitters
 openevals
 
 #vector-store
-faiss-cpu
+pinecone
+langchain-pinecone>=0.2.13,<0.3
+# Keep faiss-cpu temporarily if you want to retain the old local index for rollback.
 
 #notebook
 jupyter

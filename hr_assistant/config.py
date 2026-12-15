@@ -34,9 +34,15 @@ LANGSMITH_PROJECT = os.getenv("LANGSMITH_PROJECT")
 
 DATA_FILE_PATH = os.path.join("data", "hr_policy.txt")
 
-## VECTOR STORE (FAISS)
+## VECTOR STORE (PINECONE)
 
-FAISS_INDEX_PATH = os.getenv("FAISS_INDEX_PATH", os.path.join("vectorstore", "hr_policy_faiss"))
+PINECONE_API_KEY = os.getenv("PINECONE_API_KEY")
+PINECONE_INDEX_NAME = os.getenv("PINECONE_INDEX_NAME", "hr-policy-index")
+PINECONE_NAMESPACE = os.getenv("PINECONE_NAMESPACE", "hr-policies")
+
+# jina-embeddings-v2-base-en returns 768-dimensional vectors.
+# The Pinecone index must be created with this same dimension.
+PINECONE_DIMENSION = 768
 
 ## MODELS 
 # LLM and EMBEDING MODEL 
@@ -69,3 +75,5 @@ def check_api_keys() -> None:
         raise ValueError("Missing GROQ_API_KEY. Please add it to your .env file.")
     if not JINA_API_KEY:
         raise ValueError("Missing JINA_API_KEY. Please add it to your .env file.")
+    if not PINECONE_API_KEY:
+        raise ValueError("Missing PINECONE_API_KEY. Please add it to your .env file.")

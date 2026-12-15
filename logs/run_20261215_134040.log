@@ -1,0 +1,23 @@
+2026-12-15 13:40:56,001 | INFO | hr_assistant.pipeline | Building HR assistant...
+2026-12-15 13:40:56,001 | INFO | hr_assistant.tracing | LangSmith tracing ENABLED - project 'None', traces at https://smith.langchain.com
+2026-12-15 13:40:56,002 | INFO | hr_assistant.pipeline | FAISS index already exists, reusing it
+2026-12-15 13:40:56,003 | INFO | hr_assistant.vector_store | Loading existing FAISS index from 'vectorstore\hr_policy_faiss'
+2026-12-15 13:40:56,003 | INFO | hr_assistant.embeddings | Initializing embeddings model 'jina-embeddings-v2-base-en'
+2026-12-15 13:40:56,008 | INFO | faiss.loader | Loading faiss with AVX2 support.
+2026-12-15 13:40:56,011 | INFO | faiss.loader | Could not load library with AVX2 support due to:
+ModuleNotFoundError("No module named 'faiss.swigfaiss_avx2'")
+2026-12-15 13:40:56,015 | INFO | faiss.loader | Loading faiss.
+2026-12-15 13:40:56,061 | INFO | faiss.loader | Successfully loaded faiss.
+2026-12-15 13:40:56,079 | INFO | hr_assistant.vector_store | Creating retriever with top_k=3
+2026-12-15 13:40:56,085 | INFO | hr_assistant.llm | Initializing LLM directly via Groq (PORTKEY_API_KEY not set)
+2026-12-15 13:40:56,149 | INFO | hr_assistant.agent | Creating HR agent with 1 tool(s)
+2026-12-15 13:40:56,158 | INFO | hr_assistant.agent | HR agent ready
+2026-12-15 13:40:56,158 | INFO | hr_assistant.pipeline | HR assistant is ready to take questions
+2026-12-15 13:40:56,160 | INFO | hr_assistant.pipeline | User question: How many paid annual leave days do I get?
+2026-12-15 13:40:56,844 | INFO | httpx | HTTP Request: POST https://api.groq.com/openai/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-15 13:40:57,363 | INFO | httpx | HTTP Request: POST https://api.groq.com/openai/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-15 13:40:57,377 | INFO | hr_assistant.tools | search_hr_policy called with query: How many paid annual leave days do I get?
+2026-12-15 13:41:01,604 | INFO | hr_assistant.tools | Found 3 matching chunk(s)
+2026-12-15 13:41:01,929 | INFO | httpx | HTTP Request: POST https://api.groq.com/openai/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-15 13:41:01,936 | INFO | hr_assistant.pipeline | Final answer: You’re entitled to **20 days of paid annual leave per calendar year** as a full‑time employee. If you have any questions about scheduling or carrying forward unused days, let me know!
+2026-12-15 13:41:02,319 | INFO | httpx | HTTP Request: POST https://api.groq.com/openai/v1/chat/completions "HTTP/1.1 200 OK"

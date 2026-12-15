@@ -1,0 +1,60 @@
+2026-12-15 17:18:17,559 | INFO | hr_assistant.pipeline | Building HR assistant...
+2026-12-15 17:18:17,560 | INFO | hr_assistant.tracing | LangSmith tracing ENABLED - project 'None', traces at https://smith.langchain.com
+2026-12-15 17:18:22,162 | INFO | hr_assistant.pipeline | Building Pinecone vector store from scratch
+2026-12-15 17:18:22,163 | INFO | hr_assistant.document_loader | Loading document from 'data\hr_policy.txt'
+2026-12-15 17:18:22,164 | INFO | hr_assistant.document_loader | Loaded 1 document(s)
+2026-12-15 17:18:22,165 | INFO | hr_assistant.splitter | Split document(s) into 9 chunk(s)
+2026-12-15 17:18:22,165 | INFO | hr_assistant.vector_store | Embedding 9 chunk(s) and uploading to Pinecone index 'hr-policy-index', namespace 'hr-policies'...
+2026-12-15 17:21:43,854 | INFO | hr_assistant.pipeline | Building HR assistant...
+2026-12-15 17:21:43,855 | INFO | hr_assistant.tracing | LangSmith tracing ENABLED - project 'None', traces at https://smith.langchain.com
+2026-12-15 17:21:47,409 | INFO | hr_assistant.pipeline | Building Pinecone vector store from scratch
+2026-12-15 17:21:47,410 | INFO | hr_assistant.document_loader | Loading document from 'data\hr_policy.txt'
+2026-12-15 17:21:47,411 | INFO | hr_assistant.document_loader | Loaded 1 document(s)
+2026-12-15 17:21:47,412 | INFO | hr_assistant.splitter | Split document(s) into 9 chunk(s)
+2026-12-15 17:21:47,413 | INFO | hr_assistant.vector_store | Embedding 9 chunk(s) and uploading to Pinecone index 'hr-policy-index', namespace 'hr-policies'...
+2026-12-15 17:25:00,996 | INFO | hr_assistant.pipeline | Building HR assistant...
+2026-12-15 17:25:00,997 | INFO | hr_assistant.tracing | LangSmith tracing ENABLED - project 'None', traces at https://smith.langchain.com
+2026-12-15 17:27:12,104 | INFO | hr_assistant.pipeline | Building HR assistant...
+2026-12-15 17:27:12,105 | INFO | hr_assistant.tracing | LangSmith tracing ENABLED - project 'None', traces at https://smith.langchain.com
+2026-12-15 17:27:15,104 | INFO | hr_assistant.pipeline | Building Pinecone vector store from scratch
+2026-12-15 17:27:15,104 | INFO | hr_assistant.document_loader | Loading document from 'data\hr_policy.txt'
+2026-12-15 17:27:15,107 | INFO | hr_assistant.document_loader | Loaded 1 document(s)
+2026-12-15 17:27:15,107 | INFO | hr_assistant.splitter | Split document(s) into 9 chunk(s)
+2026-12-15 17:27:15,107 | INFO | hr_assistant.vector_store | Embedding 9 chunk(s) and uploading to Pinecone index 'hr-policy-index', namespace 'hr-policies'...
+2026-12-15 17:27:26,210 | INFO | hr_assistant.pipeline | Building HR assistant...
+2026-12-15 17:27:26,210 | INFO | hr_assistant.tracing | LangSmith tracing ENABLED - project 'None', traces at https://smith.langchain.com
+2026-12-15 17:27:29,372 | INFO | hr_assistant.pipeline | Building Pinecone vector store from scratch
+2026-12-15 17:27:29,373 | INFO | hr_assistant.document_loader | Loading document from 'data\hr_policy.txt'
+2026-12-15 17:27:29,374 | INFO | hr_assistant.document_loader | Loaded 1 document(s)
+2026-12-15 17:27:29,375 | INFO | hr_assistant.splitter | Split document(s) into 9 chunk(s)
+2026-12-15 17:27:29,376 | INFO | hr_assistant.vector_store | Embedding 9 chunk(s) and uploading to Pinecone index 'hr-policy-index', namespace 'hr-policies'...
+2026-12-15 17:42:17,358 | ERROR | asyncio | Exception in callback _ProactorBasePipeTransport._call_connection_lost()
+handle: <Handle _ProactorBasePipeTransport._call_connection_lost()>
+Traceback (most recent call last):
+  File "C:\Users\Shivam\AppData\Local\Programs\Python\Python313\Lib\asyncio\events.py", line 89, in _run
+    self._context.run(self._callback, *self._args)
+    ~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Shivam\AppData\Local\Programs\Python\Python313\Lib\asyncio\proactor_events.py", line 165, in _call_connection_lost
+    self._sock.shutdown(socket.SHUT_RDWR)
+    ~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^
+ConnectionResetError: [WinError 10054] An existing connection was forcibly closed by the remote host
+2026-12-15 18:02:54,814 | INFO | hr_assistant.pipeline | Building HR assistant...
+2026-12-15 18:02:54,815 | INFO | hr_assistant.tracing | LangSmith tracing ENABLED - project 'None', traces at https://smith.langchain.com
+2026-12-15 18:02:57,887 | INFO | hr_assistant.pipeline | Building Pinecone vector store from scratch
+2026-12-15 18:02:57,888 | INFO | hr_assistant.document_loader | Loading document from 'data\hr_policy.txt'
+2026-12-15 18:02:57,889 | INFO | hr_assistant.document_loader | Loaded 1 document(s)
+2026-12-15 18:02:57,889 | INFO | hr_assistant.splitter | Split document(s) into 9 chunk(s)
+2026-12-15 18:02:57,890 | INFO | hr_assistant.vector_store | Embedding 9 chunk(s) and uploading to Pinecone index 'hr-policy-index', namespace 'hr-policies'...
+2026-12-15 18:03:00,239 | INFO | hr_assistant.vector_store | Namespace 'hr-policies' does not exist yet in index 'hr-policy-index'; skipping delete.
+2026-12-15 18:03:00,241 | INFO | hr_assistant.embeddings | Initializing embeddings model 'jina-embeddings-v2-base-en'
+2026-12-15 18:03:10,180 | INFO | hr_assistant.vector_store | Uploaded 9 chunk(s) to Pinecone index 'hr-policy-index'.
+2026-12-15 18:03:10,181 | INFO | hr_assistant.vector_store | Creating retriever with top_k=3
+2026-12-15 18:03:10,194 | INFO | hr_assistant.llm | Initializing LLM directly via Groq (PORTKEY_API_KEY not set)
+2026-12-15 18:03:11,066 | INFO | hr_assistant.agent | Creating HR agent with 1 tool(s)
+2026-12-15 18:03:11,072 | INFO | hr_assistant.agent | HR agent ready
+2026-12-15 18:03:11,072 | INFO | hr_assistant.pipeline | HR assistant is ready to take questions
+2026-12-15 18:03:11,074 | INFO | hr_assistant.pipeline | User question: hello
+2026-12-15 18:03:11,703 | INFO | httpx | HTTP Request: POST https://api.groq.com/openai/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-15 18:03:12,243 | INFO | httpx | HTTP Request: POST https://api.groq.com/openai/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-15 18:03:12,252 | INFO | hr_assistant.pipeline | Final answer: Hi there! 👋 How can I help you today?
+2026-12-15 18:03:12,489 | INFO | httpx | HTTP Request: POST https://api.groq.com/openai/v1/chat/completions "HTTP/1.1 200 OK"

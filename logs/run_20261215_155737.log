@@ -1,0 +1,20 @@
+2026-12-15 15:57:52,955 | INFO | hr_assistant.pipeline | Building HR assistant...
+2026-12-15 15:57:52,956 | INFO | hr_assistant.tracing | LangSmith tracing ENABLED - project 'None', traces at https://smith.langchain.com
+2026-12-15 15:57:52,957 | INFO | hr_assistant.pipeline | FAISS index already exists, reusing it
+2026-12-15 15:57:52,957 | INFO | hr_assistant.vector_store | Loading existing FAISS index from 'vectorstore\hr_policy_faiss'
+2026-12-15 15:57:52,958 | INFO | hr_assistant.embeddings | Initializing embeddings model 'jina-embeddings-v2-base-en'
+2026-12-15 15:57:52,966 | INFO | faiss.loader | Loading faiss with AVX2 support.
+2026-12-15 15:57:52,967 | INFO | faiss.loader | Could not load library with AVX2 support due to:
+ModuleNotFoundError("No module named 'faiss.swigfaiss_avx2'")
+2026-12-15 15:57:52,967 | INFO | faiss.loader | Loading faiss.
+2026-12-15 15:57:53,022 | INFO | faiss.loader | Successfully loaded faiss.
+2026-12-15 15:57:53,057 | INFO | hr_assistant.vector_store | Creating retriever with top_k=3
+2026-12-15 15:57:53,062 | INFO | hr_assistant.llm | Initializing LLM directly via Groq (PORTKEY_API_KEY not set)
+2026-12-15 15:57:53,134 | INFO | hr_assistant.agent | Creating HR agent with 1 tool(s)
+2026-12-15 15:57:53,145 | INFO | hr_assistant.agent | HR agent ready
+2026-12-15 15:57:53,145 | INFO | hr_assistant.pipeline | HR assistant is ready to take questions
+2026-12-15 15:57:53,148 | INFO | hr_assistant.pipeline | User question: hello how are you?
+2026-12-15 15:57:53,626 | INFO | httpx | HTTP Request: POST https://api.groq.com/openai/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-15 15:57:54,605 | INFO | httpx | HTTP Request: POST https://api.groq.com/openai/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-15 15:57:54,610 | INFO | hr_assistant.pipeline | Final answer: Hello! I’m doing well—thanks for asking. How can I help you today?
+2026-12-15 15:57:54,963 | INFO | httpx | HTTP Request: POST https://api.groq.com/openai/v1/chat/completions "HTTP/1.1 200 OK"
