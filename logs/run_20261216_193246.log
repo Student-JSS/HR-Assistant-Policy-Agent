@@ -1,0 +1,15 @@
+2026-12-16 19:32:58,800 | INFO | hr_assistant.pipeline | Building HR assistant...
+2026-12-16 19:32:58,801 | INFO | hr_assistant.tracing | LangSmith tracing ENABLED - project 'None', traces at https://smith.langchain.com
+2026-12-16 19:33:02,797 | INFO | hr_assistant.pipeline | Pinecone namespace already contains vectors, reusing it
+2026-12-16 19:33:02,798 | INFO | hr_assistant.vector_store | Connecting to Pinecone index 'hr-policy-index', namespace 'hr-policies'.
+2026-12-16 19:33:03,603 | INFO | hr_assistant.embeddings | Initializing embeddings model 'jina-embeddings-v2-base-en'
+2026-12-16 19:33:03,606 | INFO | hr_assistant.vector_store | Creating retriever with top_k=3
+2026-12-16 19:33:03,616 | INFO | hr_assistant.llm | Initializing LLM directly via Groq (PORTKEY_API_KEY not set)
+2026-12-16 19:33:04,504 | INFO | hr_assistant.agent | Creating HR agent with 1 tool(s)
+2026-12-16 19:33:04,515 | INFO | hr_assistant.agent | HR agent ready
+2026-12-16 19:33:04,515 | INFO | hr_assistant.pipeline | HR assistant is ready to take questions
+2026-12-16 19:33:04,519 | INFO | hr_assistant.pipeline | User question: hello
+2026-12-16 19:33:06,041 | INFO | httpx | HTTP Request: POST https://api.groq.com/openai/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-16 19:33:06,587 | INFO | httpx | HTTP Request: POST https://api.groq.com/openai/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-16 19:33:06,595 | INFO | hr_assistant.pipeline | Final answer: Hello! 👋 How can I help you with your HR questions today?
+2026-12-16 19:33:06,844 | INFO | httpx | HTTP Request: POST https://api.groq.com/openai/v1/chat/completions "HTTP/1.1 200 OK"

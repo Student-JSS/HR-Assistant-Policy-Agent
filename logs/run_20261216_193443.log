@@ -1,0 +1,2650 @@
+2026-12-16 19:34:45,350 | INFO | hr_assistant.evaluation | Creating dataset 'hr-policy-qna' with 10 example(s)
+2026-12-16 19:34:46,392 | INFO | hr_assistant.pipeline | Building HR assistant...
+2026-12-16 19:34:46,392 | INFO | hr_assistant.tracing | LangSmith tracing ENABLED - project 'None', traces at https://smith.langchain.com
+2026-12-16 19:34:49,234 | INFO | hr_assistant.pipeline | Pinecone namespace already contains vectors, reusing it
+2026-12-16 19:34:49,234 | INFO | hr_assistant.vector_store | Connecting to Pinecone index 'hr-policy-index', namespace 'hr-policies'.
+2026-12-16 19:34:50,510 | INFO | hr_assistant.embeddings | Initializing embeddings model 'jina-embeddings-v2-base-en'
+2026-12-16 19:34:50,511 | INFO | hr_assistant.vector_store | Creating retriever with top_k=3
+2026-12-16 19:34:50,519 | INFO | hr_assistant.llm | Initializing LLM directly via Groq (PORTKEY_API_KEY not set)
+2026-12-16 19:34:50,792 | INFO | hr_assistant.agent | Creating HR agent with 1 tool(s)
+2026-12-16 19:34:50,795 | INFO | hr_assistant.agent | HR agent ready
+2026-12-16 19:34:50,795 | INFO | hr_assistant.pipeline | HR assistant is ready to take questions
+2026-12-16 19:34:50,796 | INFO | hr_assistant.vector_store | Connecting to Pinecone index 'hr-policy-index', namespace 'hr-policies'.
+2026-12-16 19:34:52,097 | INFO | hr_assistant.embeddings | Initializing embeddings model 'jina-embeddings-v2-base-en'
+2026-12-16 19:34:52,097 | INFO | hr_assistant.vector_store | Creating retriever with top_k=3
+2026-12-16 19:34:52,287 | INFO | hr_assistant.evaluation | Running evaluation against dataset 'hr-policy-qna'
+2026-12-16 19:34:53,987 | INFO | hr_assistant.pipeline | User question: How many days per week can I work from home?
+2026-12-16 19:34:54,260 | INFO | httpx | HTTP Request: POST https://api.groq.com/openai/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-16 19:34:54,711 | INFO | httpx | HTTP Request: POST https://api.groq.com/openai/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-16 19:34:54,716 | INFO | hr_assistant.tools | search_hr_policy called with query: How many days per week can I work from home?
+2026-12-16 19:35:00,570 | INFO | hr_assistant.tools | Found 3 matching chunk(s)
+2026-12-16 19:35:01,050 | INFO | httpx | HTTP Request: POST https://api.groq.com/openai/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-16 19:35:01,053 | INFO | hr_assistant.pipeline | Final answer: You can work from home **up to 2 days per week**. Any additional days would need written approval from your department head, and you’ll still need to be reachable during core hours (10 AM – 4 PM).
+2026-12-16 19:35:01,403 | INFO | httpx | HTTP Request: POST https://api.groq.com/openai/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-16 19:35:03,900 | INFO | httpx2 | HTTP Request: POST https://api.portkey.ai/v1/chat/completions "HTTP/1.1 401 Unauthorized"
+2026-12-16 19:35:04,037 | ERROR | langsmith.evaluation._runner | Error running evaluator <DynamicRunEvaluator _wrapped_evaluator> on run 01a27f2b-9b62-7fbb-a3af-d0e60e4486c4: OpenAIAuthenticationError('Error code: 401 - Portkey Error: Invalid API Key. Error Code: 03')
+Traceback (most recent call last):
+  File "D:\AgenticAI\HR Policy Assistant\.venv\Lib\site-packages\langchain_openai\chat_models\base.py", line 2034, in _generate
+    self.root_client.chat.completions.with_raw_response.parse(**payload)
+    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^
+  File "D:\AgenticAI\HR Policy Assistant\.venv\Lib\site-packages\openai\_legacy_response.py", line 368, in wrapped
+    return cast(LegacyAPIResponse[R], func(*args, **kwargs))
+                                      ~~~~^^^^^^^^^^^^^^^^^
+  File "D:\AgenticAI\HR Policy Assistant\.venv\Lib\site-packages\openai\resources\chat\completions\completions.py", line 176, in parse
+    return parse(
+        self,
+    ...<39 lines>...
+        timeout=timeout,
+    )
+  File "D:\AgenticAI\HR Policy Assistant\.venv\Lib\site-packages\openai\lib\_chat_completion_resources.py", line 101, in parse
+    return resource._post(
+           ~~~~~~~~~~~~~~^
+        "/chat/completions",
+        ^^^^^^^^^^^^^^^^^^^^
+    ...<53 lines>...
+        stream=False,
+        ^^^^^^^^^^^^^
+    )
+    ^
+  File "D:\AgenticAI\HR Policy Assistant\.venv\Lib\site-packages\openai\_base_client.py", line 1640, in post
+    return cast(ResponseT, self.request(cast_to, opts, stream=stream, stream_cls=stream_cls))
+                           ~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\AgenticAI\HR Policy Assistant\.venv\Lib\site-packages\openai\_base_client.py", line 1251, in request
+    result, response = self._request_with_retries(
+                       ~~~~~~~~~~~~~~~~~~~~~~~~~~^
+        cast_to, options, stream=stream, stream_cls=stream_cls, observation=observation
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+  File "D:\AgenticAI\HR Policy Assistant\.venv\Lib\site-packages\openai\_base_client.py", line 1399, in _request_with_retries
+    raise self._make_status_error_from_response(err.response) from None
+openai.AuthenticationError: Error code: 401 - Portkey Error: Invalid API Key. Error Code: 03
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "D:\AgenticAI\HR Policy Assistant\.venv\Lib\site-packages\langsmith\evaluation\_runner.py", line 1704, in _run_evaluators
+    evaluator_response = evaluator.evaluate_run(  # type: ignore[call-arg]
+        run=run,
+        example=example,
+        evaluator_run_id=evaluator_run_id,
+    )
+  File "D:\AgenticAI\HR Policy Assistant\.venv\Lib\site-packages\langsmith\evaluation\evaluator.py", line 353, in evaluate_run
+    result = self.func(
+        run,
+        example,
+        langsmith_extra={"run_id": evaluator_run_id, "metadata": metadata},
+    )
+  File "D:\AgenticAI\HR Policy Assistant\.venv\Lib\site-packages\langsmith\run_helpers.py", line 808, in wrapper
+    function_result = run_container["context"].run(func, *args, **kwargs)
+  File "D:\AgenticAI\HR Policy Assistant\.venv\Lib\site-packages\langsmith\evaluation\evaluator.py", line 735, in wrapper
+    return func(*args, **kwargs)
+  File "D:\AgenticAI\HR Policy Assistant\.venv\Lib\site-packages\openevals\llm.py", line 652, in _wrapped_evaluator
+    res = _run_evaluator_untyped(
+        run_name=run_name,
+    ...<7 lines>...
+        **kwargs,
+    )
+  File "D:\AgenticAI\HR Policy Assistant\.venv\Lib\site-packages\openevals\utils.py", line 296, in _run_evaluator_untyped
+    results = _run_scorer(**kwargs)
+  File "D:\AgenticAI\HR Policy Assistant\.venv\Lib\site-packages\langsmith\run_helpers.py", line 808, in wrapper
+    function_result = run_container["context"].run(func, *args, **kwargs)
+  File "D:\AgenticAI\HR Policy Assistant\.venv\Lib\site-packages\openevals\utils.py", line 209, in _run_scorer
+    score = scorer(**kwargs)
+  File "D:\AgenticAI\HR Policy Assistant\.venv\Lib\site-packages\openevals\llm.py", line 295, in get_score
+    response = judge_with_structured_output.invoke(normalized_messages)  # type: ignore
+  File "D:\AgenticAI\HR Policy Assistant\.venv\Lib\site-packages\langchain_core\runnables\base.py", line 3478, in invoke
+    input_ = context.run(step.invoke, input_, config, **kwargs)
+  File "D:\AgenticAI\HR Policy Assistant\.venv\Lib\site-packages\langchain_core\runnables\base.py", line 6006, in invoke
+    return self.bound.invoke(
+           ~~~~~~~~~~~~~~~~~^
+        input,
+        ^^^^^^
+        self._merge_configs(config),
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+        **{**self.kwargs, **kwargs},
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+  File "D:\AgenticAI\HR Policy Assistant\.venv\Lib\site-packages\langchain_core\language_models\chat_models.py", line 581, in invoke
+    self.generate_prompt(
+    ~~~~~~~~~~~~~~~~~~~~^
+        [self._convert_input(input)],
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    ...<6 lines>...
+        **kwargs,
+        ^^^^^^^^^
+    ).generations[0][0],
+    ^
+  File "D:\AgenticAI\HR Policy Assistant\.venv\Lib\site-packages\langchain_core\language_models\chat_models.py", line 2099, in generate_prompt
+    return self.generate(prompt_messages, stop=stop, callbacks=callbacks, **kwargs)
+           ~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\AgenticAI\HR Policy Assistant\.venv\Lib\site-packages\langchain_core\language_models\chat_models.py", line 1839, in generate
+    self._generate_with_cache(
+    ~~~~~~~~~~~~~~~~~~~~~~~~~^
+        m,
+        ^^
+    ...<2 lines>...
+        **kwargs,
+        ^^^^^^^^^
+    )
+    ^
+  File "D:\AgenticAI\HR Policy Assistant\.venv\Lib\site-packages\langchain_core\language_models\chat_models.py", line 2256, in _generate_with_cache
+    result = self._generate(
+        messages, stop=stop, run_manager=run_manager, **kwargs
+    )
+  File "D:\AgenticAI\HR Policy Assistant\.venv\Lib\site-packages\langchain_openai\chat_models\base.py", line 2076, in _generate
+    _handle_openai_api_error(e)
+    ~~~~~~~~~~~~~~~~~~~~~~~~^^^
+  File "D:\AgenticAI\HR Policy Assistant\.venv\Lib\site-packages\langchain_openai\chat_models\base.py", line 760, in _handle_openai_api_error
+    raise OpenAIAuthenticationError(
+        message=e.message, response=e.response, body=e.body
+    ) from e
+langchain_openai.chat_models.base.OpenAIAuthenticationError: Error code: 401 - Portkey Error: Invalid API Key. Error Code: 03
+2026-12-16 19:35:04,349 | INFO | httpx2 | HTTP Request: POST https://api.portkey.ai/v1/chat/completions "HTTP/1.1 401 Unauthorized"
+2026-12-16 19:35:04,363 | ERROR | langsmith.evaluation._runner | Error running evaluator <DynamicRunEvaluator groundedness_evaluator> on run 01a27f2b-9b62-7fbb-a3af-d0e60e4486c4: OpenAIAuthenticationError('Error code: 401 - Portkey Error: Invalid API Key. Error Code: 03')
+Traceback (most recent call last):
+  File "D:\AgenticAI\HR Policy Assistant\.venv\Lib\site-packages\langchain_openai\chat_models\base.py", line 2034, in _generate
+    self.root_client.chat.completions.with_raw_response.parse(**payload)
+    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^
+  File "D:\AgenticAI\HR Policy Assistant\.venv\Lib\site-packages\openai\_legacy_response.py", line 368, in wrapped
+    return cast(LegacyAPIResponse[R], func(*args, **kwargs))
+                                      ~~~~^^^^^^^^^^^^^^^^^
+  File "D:\AgenticAI\HR Policy Assistant\.venv\Lib\site-packages\openai\resources\chat\completions\completions.py", line 176, in parse
+    return parse(
+        self,
+    ...<39 lines>...
+        timeout=timeout,
+    )
+  File "D:\AgenticAI\HR Policy Assistant\.venv\Lib\site-packages\openai\lib\_chat_completion_resources.py", line 101, in parse
+    return resource._post(
+           ~~~~~~~~~~~~~~^
+        "/chat/completions",
+        ^^^^^^^^^^^^^^^^^^^^
+    ...<53 lines>...
+        stream=False,
+        ^^^^^^^^^^^^^
+    )
+    ^
+  File "D:\AgenticAI\HR Policy Assistant\.venv\Lib\site-packages\openai\_base_client.py", line 1640, in post
+    return cast(ResponseT, self.request(cast_to, opts, stream=stream, stream_cls=stream_cls))
+                           ~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\AgenticAI\HR Policy Assistant\.venv\Lib\site-packages\openai\_base_client.py", line 1251, in request
+    result, response = self._request_with_retries(
+                       ~~~~~~~~~~~~~~~~~~~~~~~~~~^
+        cast_to, options, stream=stream, stream_cls=stream_cls, observation=observation
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+  File "D:\AgenticAI\HR Policy Assistant\.venv\Lib\site-packages\openai\_base_client.py", line 1399, in _request_with_retries
+    raise self._make_status_error_from_response(err.response) from None
+openai.AuthenticationError: Error code: 401 - Portkey Error: Invalid API Key. Error Code: 03
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "D:\AgenticAI\HR Policy Assistant\.venv\Lib\site-packages\langsmith\evaluation\_runner.py", line 1704, in _run_evaluators
+    evaluator_response = evaluator.evaluate_run(  # type: ignore[call-arg]
+        run=run,
+        example=example,
+        evaluator_run_id=evaluator_run_id,
+    )
+  File "D:\AgenticAI\HR Policy Assistant\.venv\Lib\site-packages\langsmith\evaluation\evaluator.py", line 353, in evaluate_run
+    result = self.func(
+        run,
+        example,
+        langsmith_extra={"run_id": evaluator_run_id, "metadata": metadata},
+    )
+  File "D:\AgenticAI\HR Policy Assistant\.venv\Lib\site-packages\langsmith\run_helpers.py", line 808, in wrapper
+    function_result = run_container["context"].run(func, *args, **kwargs)
+  File "D:\AgenticAI\HR Policy Assistant\.venv\Lib\site-packages\langsmith\evaluation\evaluator.py", line 735, in wrapper
+    return func(*args, **kwargs)
+  File "D:\AgenticAI\HR Policy Assistant\hr_assistant\evaluation.py", line 139, in groundedness_evaluator
+    return groundedness_judge(outputs={"answer": outputs["answer"]}, context=outputs["context"])
+  File "D:\AgenticAI\HR Policy Assistant\.venv\Lib\site-packages\openevals\llm.py", line 652, in _wrapped_evaluator
+    res = _run_evaluator_untyped(
+        run_name=run_name,
+    ...<7 lines>...
+        **kwargs,
+    )
+  File "D:\AgenticAI\HR Policy Assistant\.venv\Lib\site-packages\openevals\utils.py", line 296, in _run_evaluator_untyped
+    results = _run_scorer(**kwargs)
+  File "D:\AgenticAI\HR Policy Assistant\.venv\Lib\site-packages\langsmith\run_helpers.py", line 808, in wrapper
+    function_result = run_container["context"].run(func, *args, **kwargs)
+  File "D:\AgenticAI\HR Policy Assistant\.venv\Lib\site-packages\openevals\utils.py", line 209, in _run_scorer
+    score = scorer(**kwargs)
+  File "D:\AgenticAI\HR Policy Assistant\.venv\Lib\site-packages\openevals\llm.py", line 295, in get_score
+    response = judge_with_structured_output.invoke(normalized_messages)  # type: ignore
+  File "D:\AgenticAI\HR Policy Assistant\.venv\Lib\site-packages\langchain_core\runnables\base.py", line 3478, in invoke
+    input_ = context.run(step.invoke, input_, config, **kwargs)
+  File "D:\AgenticAI\HR Policy Assistant\.venv\Lib\site-packages\langchain_core\runnables\base.py", line 6006, in invoke
+    return self.bound.invoke(
+           ~~~~~~~~~~~~~~~~~^
+        input,
+        ^^^^^^
+        self._merge_configs(config),
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+        **{**self.kwargs, **kwargs},
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+  File "D:\AgenticAI\HR Policy Assistant\.venv\Lib\site-packages\langchain_core\language_models\chat_models.py", line 581, in invoke
+    self.generate_prompt(
+    ~~~~~~~~~~~~~~~~~~~~^
+        [self._convert_input(input)],
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    ...<6 lines>...
+        **kwargs,
+        ^^^^^^^^^
+    ).generations[0][0],
+    ^
+  File "D:\AgenticAI\HR Policy Assistant\.venv\Lib\site-packages\langchain_core\language_models\chat_models.py", line 2099, in generate_prompt
+    return self.generate(prompt_messages, stop=stop, callbacks=callbacks, **kwargs)
+           ~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\AgenticAI\HR Policy Assistant\.venv\Lib\site-packages\langchain_core\language_models\chat_models.py", line 1839, in generate
+    self._generate_with_cache(
+    ~~~~~~~~~~~~~~~~~~~~~~~~~^
+        m,
+        ^^
+    ...<2 lines>...
+        **kwargs,
+        ^^^^^^^^^
+    )
+    ^
+  File "D:\AgenticAI\HR Policy Assistant\.venv\Lib\site-packages\langchain_core\language_models\chat_models.py", line 2256, in _generate_with_cache
+    result = self._generate(
+        messages, stop=stop, run_manager=run_manager, **kwargs
+    )
+  File "D:\AgenticAI\HR Policy Assistant\.venv\Lib\site-packages\langchain_openai\chat_models\base.py", line 2076, in _generate
+    _handle_openai_api_error(e)
+    ~~~~~~~~~~~~~~~~~~~~~~~~^^^
+  File "D:\AgenticAI\HR Policy Assistant\.venv\Lib\site-packages\langchain_openai\chat_models\base.py", line 760, in _handle_openai_api_error
+    raise OpenAIAuthenticationError(
+        message=e.message, response=e.response, body=e.body
+    ) from e
+langchain_openai.chat_models.base.OpenAIAuthenticationError: Error code: 401 - Portkey Error: Invalid API Key. Error Code: 03
+2026-12-16 19:35:04,368 | INFO | hr_assistant.pipeline | User question: What is the standard notice period for resignation?
+2026-12-16 19:35:05,167 | INFO | httpx | HTTP Request: POST https://api.groq.com/openai/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-16 19:35:05,697 | INFO | httpx | HTTP Request: POST https://api.groq.com/openai/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-16 19:35:05,701 | INFO | hr_assistant.tools | search_hr_policy called with query: standard notice period for resignation
+2026-12-16 19:35:06,511 | INFO | hr_assistant.tools | Found 3 matching chunk(s)
+2026-12-16 19:35:07,211 | INFO | httpx | HTTP Request: POST https://api.groq.com/openai/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-16 19:35:07,224 | INFO | hr_assistant.pipeline | Final answer: The policy states that an employee who resigns must provide **30 days’ notice**.  
+If the employee is still within the probation period, the notice period is reduced to **15 days**.
+2026-12-16 19:35:07,273 | INFO | httpx | HTTP Request: POST https://api.groq.com/openai/v1/chat/completions "HTTP/1.1 429 Too Many Requests"
+2026-12-16 19:35:07,274 | INFO | groq._base_client | Retrying request to /openai/v1/chat/completions in 20.000000 seconds
+2026-12-16 19:35:27,742 | INFO | httpx | HTTP Request: POST https://api.groq.com/openai/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-16 19:35:32,607 | INFO | httpx2 | HTTP Request: POST https://api.portkey.ai/v1/chat/completions "HTTP/1.1 401 Unauthorized"
+2026-12-16 19:35:32,657 | ERROR | langsmith.evaluation._runner | Error running evaluator <DynamicRunEvaluator _wrapped_evaluator> on run 01a27f2b-c3f0-747a-83c3-fa6632b63520: OpenAIAuthenticationError('Error code: 401 - Portkey Error: Invalid API Key. Error Code: 03')
+Traceback (most recent call last):
+  File "D:\AgenticAI\HR Policy Assistant\.venv\Lib\site-packages\langchain_openai\chat_models\base.py", line 2034, in _generate
+    self.root_client.chat.completions.with_raw_response.parse(**payload)
+    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^
+  File "D:\AgenticAI\HR Policy Assistant\.venv\Lib\site-packages\openai\_legacy_response.py", line 368, in wrapped
+    return cast(LegacyAPIResponse[R], func(*args, **kwargs))
+                                      ~~~~^^^^^^^^^^^^^^^^^
+  File "D:\AgenticAI\HR Policy Assistant\.venv\Lib\site-packages\openai\resources\chat\completions\completions.py", line 176, in parse
+    return parse(
+        self,
+    ...<39 lines>...
+        timeout=timeout,
+    )
+  File "D:\AgenticAI\HR Policy Assistant\.venv\Lib\site-packages\openai\lib\_chat_completion_resources.py", line 101, in parse
+    return resource._post(
+           ~~~~~~~~~~~~~~^
+        "/chat/completions",
+        ^^^^^^^^^^^^^^^^^^^^
+    ...<53 lines>...
+        stream=False,
+        ^^^^^^^^^^^^^
+    )
+    ^
+  File "D:\AgenticAI\HR Policy Assistant\.venv\Lib\site-packages\openai\_base_client.py", line 1640, in post
+    return cast(ResponseT, self.request(cast_to, opts, stream=stream, stream_cls=stream_cls))
+                           ~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\AgenticAI\HR Policy Assistant\.venv\Lib\site-packages\openai\_base_client.py", line 1251, in request
+    result, response = self._request_with_retries(
+                       ~~~~~~~~~~~~~~~~~~~~~~~~~~^
+        cast_to, options, stream=stream, stream_cls=stream_cls, observation=observation
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+  File "D:\AgenticAI\HR Policy Assistant\.venv\Lib\site-packages\openai\_base_client.py", line 1399, in _request_with_retries
+    raise self._make_status_error_from_response(err.response) from None
+openai.AuthenticationError: Error code: 401 - Portkey Error: Invalid API Key. Error Code: 03
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "D:\AgenticAI\HR Policy Assistant\.venv\Lib\site-packages\langsmith\evaluation\_runner.py", line 1704, in _run_evaluators
+    evaluator_response = evaluator.evaluate_run(  # type: ignore[call-arg]
+        run=run,
+        example=example,
+        evaluator_run_id=evaluator_run_id,
+    )
+  File "D:\AgenticAI\HR Policy Assistant\.venv\Lib\site-packages\langsmith\evaluation\evaluator.py", line 353, in evaluate_run
+    result = self.func(
+        run,
+        example,
+        langsmith_extra={"run_id": evaluator_run_id, "metadata": metadata},
+    )
+  File "D:\AgenticAI\HR Policy Assistant\.venv\Lib\site-packages\langsmith\run_helpers.py", line 808, in wrapper
+    function_result = run_container["context"].run(func, *args, **kwargs)
+  File "D:\AgenticAI\HR Policy Assistant\.venv\Lib\site-packages\langsmith\evaluation\evaluator.py", line 735, in wrapper
+    return func(*args, **kwargs)
+  File "D:\AgenticAI\HR Policy Assistant\.venv\Lib\site-packages\openevals\llm.py", line 652, in _wrapped_evaluator
+    res = _run_evaluator_untyped(
+        run_name=run_name,
+    ...<7 lines>...
+        **kwargs,
+    )
+  File "D:\AgenticAI\HR Policy Assistant\.venv\Lib\site-packages\openevals\utils.py", line 296, in _run_evaluator_untyped
+    results = _run_scorer(**kwargs)
+  File "D:\AgenticAI\HR Policy Assistant\.venv\Lib\site-packages\langsmith\run_helpers.py", line 808, in wrapper
+    function_result = run_container["context"].run(func, *args, **kwargs)
+  File "D:\AgenticAI\HR Policy Assistant\.venv\Lib\site-packages\openevals\utils.py", line 209, in _run_scorer
+    score = scorer(**kwargs)
+  File "D:\AgenticAI\HR Policy Assistant\.venv\Lib\site-packages\openevals\llm.py", line 295, in get_score
+    response = judge_with_structured_output.invoke(normalized_messages)  # type: ignore
+  File "D:\AgenticAI\HR Policy Assistant\.venv\Lib\site-packages\langchain_core\runnables\base.py", line 3478, in invoke
+    input_ = context.run(step.invoke, input_, config, **kwargs)
+  File "D:\AgenticAI\HR Policy Assistant\.venv\Lib\site-packages\langchain_core\runnables\base.py", line 6006, in invoke
+    return self.bound.invoke(
+           ~~~~~~~~~~~~~~~~~^
+        input,
+        ^^^^^^
+        self._merge_configs(config),
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+        **{**self.kwargs, **kwargs},
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+  File "D:\AgenticAI\HR Policy Assistant\.venv\Lib\site-packages\langchain_core\language_models\chat_models.py", line 581, in invoke
+    self.generate_prompt(
+    ~~~~~~~~~~~~~~~~~~~~^
+        [self._convert_input(input)],
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    ...<6 lines>...
+        **kwargs,
+        ^^^^^^^^^
+    ).generations[0][0],
+    ^
+  File "D:\AgenticAI\HR Policy Assistant\.venv\Lib\site-packages\langchain_core\language_models\chat_models.py", line 2099, in generate_prompt
+    return self.generate(prompt_messages, stop=stop, callbacks=callbacks, **kwargs)
+           ~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\AgenticAI\HR Policy Assistant\.venv\Lib\site-packages\langchain_core\language_models\chat_models.py", line 1839, in generate
+    self._generate_with_cache(
+    ~~~~~~~~~~~~~~~~~~~~~~~~~^
+        m,
+        ^^
+    ...<2 lines>...
+        **kwargs,
+        ^^^^^^^^^
+    )
+    ^
+  File "D:\AgenticAI\HR Policy Assistant\.venv\Lib\site-packages\langchain_core\language_models\chat_models.py", line 2256, in _generate_with_cache
+    result = self._generate(
+        messages, stop=stop, run_manager=run_manager, **kwargs
+    )
+  File "D:\AgenticAI\HR Policy Assistant\.venv\Lib\site-packages\langchain_openai\chat_models\base.py", line 2076, in _generate
+    _handle_openai_api_error(e)
+    ~~~~~~~~~~~~~~~~~~~~~~~~^^^
+  File "D:\AgenticAI\HR Policy Assistant\.venv\Lib\site-packages\langchain_openai\chat_models\base.py", line 760, in _handle_openai_api_error
+    raise OpenAIAuthenticationError(
+        message=e.message, response=e.response, body=e.body
+    ) from e
+langchain_openai.chat_models.base.OpenAIAuthenticationError: Error code: 401 - Portkey Error: Invalid API Key. Error Code: 03
+2026-12-16 19:35:33,020 | INFO | httpx2 | HTTP Request: POST https://api.portkey.ai/v1/chat/completions "HTTP/1.1 401 Unauthorized"
+2026-12-16 19:35:33,053 | ERROR | langsmith.evaluation._runner | Error running evaluator <DynamicRunEvaluator groundedness_evaluator> on run 01a27f2b-c3f0-747a-83c3-fa6632b63520: OpenAIAuthenticationError('Error code: 401 - Portkey Error: Invalid API Key. Error Code: 03')
+Traceback (most recent call last):
+  File "D:\AgenticAI\HR Policy Assistant\.venv\Lib\site-packages\langchain_openai\chat_models\base.py", line 2034, in _generate
+    self.root_client.chat.completions.with_raw_response.parse(**payload)
+    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^
+  File "D:\AgenticAI\HR Policy Assistant\.venv\Lib\site-packages\openai\_legacy_response.py", line 368, in wrapped
+    return cast(LegacyAPIResponse[R], func(*args, **kwargs))
+                                      ~~~~^^^^^^^^^^^^^^^^^
+  File "D:\AgenticAI\HR Policy Assistant\.venv\Lib\site-packages\openai\resources\chat\completions\completions.py", line 176, in parse
+    return parse(
+        self,
+    ...<39 lines>...
+        timeout=timeout,
+    )
+  File "D:\AgenticAI\HR Policy Assistant\.venv\Lib\site-packages\openai\lib\_chat_completion_resources.py", line 101, in parse
+    return resource._post(
+           ~~~~~~~~~~~~~~^
+        "/chat/completions",
+        ^^^^^^^^^^^^^^^^^^^^
+    ...<53 lines>...
+        stream=False,
+        ^^^^^^^^^^^^^
+    )
+    ^
+  File "D:\AgenticAI\HR Policy Assistant\.venv\Lib\site-packages\openai\_base_client.py", line 1640, in post
+    return cast(ResponseT, self.request(cast_to, opts, stream=stream, stream_cls=stream_cls))
+                           ~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\AgenticAI\HR Policy Assistant\.venv\Lib\site-packages\openai\_base_client.py", line 1251, in request
+    result, response = self._request_with_retries(
+                       ~~~~~~~~~~~~~~~~~~~~~~~~~~^
+        cast_to, options, stream=stream, stream_cls=stream_cls, observation=observation
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+  File "D:\AgenticAI\HR Policy Assistant\.venv\Lib\site-packages\openai\_base_client.py", line 1399, in _request_with_retries
+    raise self._make_status_error_from_response(err.response) from None
+openai.AuthenticationError: Error code: 401 - Portkey Error: Invalid API Key. Error Code: 03
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "D:\AgenticAI\HR Policy Assistant\.venv\Lib\site-packages\langsmith\evaluation\_runner.py", line 1704, in _run_evaluators
+    evaluator_response = evaluator.evaluate_run(  # type: ignore[call-arg]
+        run=run,
+        example=example,
+        evaluator_run_id=evaluator_run_id,
+    )
+  File "D:\AgenticAI\HR Policy Assistant\.venv\Lib\site-packages\langsmith\evaluation\evaluator.py", line 353, in evaluate_run
+    result = self.func(
+        run,
+        example,
+        langsmith_extra={"run_id": evaluator_run_id, "metadata": metadata},
+    )
+  File "D:\AgenticAI\HR Policy Assistant\.venv\Lib\site-packages\langsmith\run_helpers.py", line 808, in wrapper
+    function_result = run_container["context"].run(func, *args, **kwargs)
+  File "D:\AgenticAI\HR Policy Assistant\.venv\Lib\site-packages\langsmith\evaluation\evaluator.py", line 735, in wrapper
+    return func(*args, **kwargs)
+  File "D:\AgenticAI\HR Policy Assistant\hr_assistant\evaluation.py", line 139, in groundedness_evaluator
+    return groundedness_judge(outputs={"answer": outputs["answer"]}, context=outputs["context"])
+  File "D:\AgenticAI\HR Policy Assistant\.venv\Lib\site-packages\openevals\llm.py", line 652, in _wrapped_evaluator
+    res = _run_evaluator_untyped(
+        run_name=run_name,
+    ...<7 lines>...
+        **kwargs,
+    )
+  File "D:\AgenticAI\HR Policy Assistant\.venv\Lib\site-packages\openevals\utils.py", line 296, in _run_evaluator_untyped
+    results = _run_scorer(**kwargs)
+  File "D:\AgenticAI\HR Policy Assistant\.venv\Lib\site-packages\langsmith\run_helpers.py", line 808, in wrapper
+    function_result = run_container["context"].run(func, *args, **kwargs)
+  File "D:\AgenticAI\HR Policy Assistant\.venv\Lib\site-packages\openevals\utils.py", line 209, in _run_scorer
+    score = scorer(**kwargs)
+  File "D:\AgenticAI\HR Policy Assistant\.venv\Lib\site-packages\openevals\llm.py", line 295, in get_score
+    response = judge_with_structured_output.invoke(normalized_messages)  # type: ignore
+  File "D:\AgenticAI\HR Policy Assistant\.venv\Lib\site-packages\langchain_core\runnables\base.py", line 3478, in invoke
+    input_ = context.run(step.invoke, input_, config, **kwargs)
+  File "D:\AgenticAI\HR Policy Assistant\.venv\Lib\site-packages\langchain_core\runnables\base.py", line 6006, in invoke
+    return self.bound.invoke(
+           ~~~~~~~~~~~~~~~~~^
+        input,
+        ^^^^^^
+        self._merge_configs(config),
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+        **{**self.kwargs, **kwargs},
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+  File "D:\AgenticAI\HR Policy Assistant\.venv\Lib\site-packages\langchain_core\language_models\chat_models.py", line 581, in invoke
+    self.generate_prompt(
+    ~~~~~~~~~~~~~~~~~~~~^
+        [self._convert_input(input)],
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    ...<6 lines>...
+        **kwargs,
+        ^^^^^^^^^
+    ).generations[0][0],
+    ^
+  File "D:\AgenticAI\HR Policy Assistant\.venv\Lib\site-packages\langchain_core\language_models\chat_models.py", line 2099, in generate_prompt
+    return self.generate(prompt_messages, stop=stop, callbacks=callbacks, **kwargs)
+           ~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\AgenticAI\HR Policy Assistant\.venv\Lib\site-packages\langchain_core\language_models\chat_models.py", line 1839, in generate
+    self._generate_with_cache(
+    ~~~~~~~~~~~~~~~~~~~~~~~~~^
+        m,
+        ^^
+    ...<2 lines>...
+        **kwargs,
+        ^^^^^^^^^
+    )
+    ^
+  File "D:\AgenticAI\HR Policy Assistant\.venv\Lib\site-packages\langchain_core\language_models\chat_models.py", line 2256, in _generate_with_cache
+    result = self._generate(
+        messages, stop=stop, run_manager=run_manager, **kwargs
+    )
+  File "D:\AgenticAI\HR Policy Assistant\.venv\Lib\site-packages\langchain_openai\chat_models\base.py", line 2076, in _generate
+    _handle_openai_api_error(e)
+    ~~~~~~~~~~~~~~~~~~~~~~~~^^^
+  File "D:\AgenticAI\HR Policy Assistant\.venv\Lib\site-packages\langchain_openai\chat_models\base.py", line 760, in _handle_openai_api_error
+    raise OpenAIAuthenticationError(
+        message=e.message, response=e.response, body=e.body
+    ) from e
+langchain_openai.chat_models.base.OpenAIAuthenticationError: Error code: 401 - Portkey Error: Invalid API Key. Error Code: 03
+2026-12-16 19:35:33,075 | INFO | hr_assistant.pipeline | User question: How many public holidays does the company observe each year?
+2026-12-16 19:35:33,154 | INFO | httpx | HTTP Request: POST https://api.groq.com/openai/v1/chat/completions "HTTP/1.1 429 Too Many Requests"
+2026-12-16 19:35:33,155 | INFO | groq._base_client | Retrying request to /openai/v1/chat/completions in 20.000000 seconds
+2026-12-16 19:35:53,580 | INFO | httpx | HTTP Request: POST https://api.groq.com/openai/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-16 19:35:54,022 | INFO | httpx | HTTP Request: POST https://api.groq.com/openai/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-16 19:35:54,034 | INFO | hr_assistant.tools | search_hr_policy called with query: How many public holidays does the company observe each year?
+2026-12-16 19:35:58,139 | INFO | hr_assistant.tools | Found 3 matching chunk(s)
+2026-12-16 19:35:58,611 | INFO | httpx | HTTP Request: POST https://api.groq.com/openai/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-16 19:35:58,615 | INFO | hr_assistant.pipeline | Final answer: The company observes **12 public holidays each year**. Employees who work on a public holiday are eligible for compensatory leave.
+2026-12-16 19:35:58,694 | INFO | httpx | HTTP Request: POST https://api.groq.com/openai/v1/chat/completions "HTTP/1.1 429 Too Many Requests"
+2026-12-16 19:35:58,696 | INFO | groq._base_client | Retrying request to /openai/v1/chat/completions in 20.000000 seconds
+2026-12-16 19:36:19,645 | INFO | httpx | HTTP Request: POST https://api.groq.com/openai/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-16 19:36:20,984 | INFO | httpx2 | HTTP Request: POST https://api.portkey.ai/v1/chat/completions "HTTP/1.1 401 Unauthorized"
+2026-12-16 19:36:21,019 | ERROR | langsmith.evaluation._runner | Error running evaluator <DynamicRunEvaluator _wrapped_evaluator> on run 01a27f2c-3412-7126-995a-98101c5fbefb: OpenAIAuthenticationError('Error code: 401 - Portkey Error: Invalid API Key. Error Code: 03')
+Traceback (most recent call last):
+  File "D:\AgenticAI\HR Policy Assistant\.venv\Lib\site-packages\langchain_openai\chat_models\base.py", line 2034, in _generate
+    self.root_client.chat.completions.with_raw_response.parse(**payload)
+    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^
+  File "D:\AgenticAI\HR Policy Assistant\.venv\Lib\site-packages\openai\_legacy_response.py", line 368, in wrapped
+    return cast(LegacyAPIResponse[R], func(*args, **kwargs))
+                                      ~~~~^^^^^^^^^^^^^^^^^
+  File "D:\AgenticAI\HR Policy Assistant\.venv\Lib\site-packages\openai\resources\chat\completions\completions.py", line 176, in parse
+    return parse(
+        self,
+    ...<39 lines>...
+        timeout=timeout,
+    )
+  File "D:\AgenticAI\HR Policy Assistant\.venv\Lib\site-packages\openai\lib\_chat_completion_resources.py", line 101, in parse
+    return resource._post(
+           ~~~~~~~~~~~~~~^
+        "/chat/completions",
+        ^^^^^^^^^^^^^^^^^^^^
+    ...<53 lines>...
+        stream=False,
+        ^^^^^^^^^^^^^
+    )
+    ^
+  File "D:\AgenticAI\HR Policy Assistant\.venv\Lib\site-packages\openai\_base_client.py", line 1640, in post
+    return cast(ResponseT, self.request(cast_to, opts, stream=stream, stream_cls=stream_cls))
+                           ~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\AgenticAI\HR Policy Assistant\.venv\Lib\site-packages\openai\_base_client.py", line 1251, in request
+    result, response = self._request_with_retries(
+                       ~~~~~~~~~~~~~~~~~~~~~~~~~~^
+        cast_to, options, stream=stream, stream_cls=stream_cls, observation=observation
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+  File "D:\AgenticAI\HR Policy Assistant\.venv\Lib\site-packages\openai\_base_client.py", line 1399, in _request_with_retries
+    raise self._make_status_error_from_response(err.response) from None
+openai.AuthenticationError: Error code: 401 - Portkey Error: Invalid API Key. Error Code: 03
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "D:\AgenticAI\HR Policy Assistant\.venv\Lib\site-packages\langsmith\evaluation\_runner.py", line 1704, in _run_evaluators
+    evaluator_response = evaluator.evaluate_run(  # type: ignore[call-arg]
+        run=run,
+        example=example,
+        evaluator_run_id=evaluator_run_id,
+    )
+  File "D:\AgenticAI\HR Policy Assistant\.venv\Lib\site-packages\langsmith\evaluation\evaluator.py", line 353, in evaluate_run
+    result = self.func(
+        run,
+        example,
+        langsmith_extra={"run_id": evaluator_run_id, "metadata": metadata},
+    )
+  File "D:\AgenticAI\HR Policy Assistant\.venv\Lib\site-packages\langsmith\run_helpers.py", line 808, in wrapper
+    function_result = run_container["context"].run(func, *args, **kwargs)
+  File "D:\AgenticAI\HR Policy Assistant\.venv\Lib\site-packages\langsmith\evaluation\evaluator.py", line 735, in wrapper
+    return func(*args, **kwargs)
+  File "D:\AgenticAI\HR Policy Assistant\.venv\Lib\site-packages\openevals\llm.py", line 652, in _wrapped_evaluator
+    res = _run_evaluator_untyped(
+        run_name=run_name,
+    ...<7 lines>...
+        **kwargs,
+    )
+  File "D:\AgenticAI\HR Policy Assistant\.venv\Lib\site-packages\openevals\utils.py", line 296, in _run_evaluator_untyped
+    results = _run_scorer(**kwargs)
+  File "D:\AgenticAI\HR Policy Assistant\.venv\Lib\site-packages\langsmith\run_helpers.py", line 808, in wrapper
+    function_result = run_container["context"].run(func, *args, **kwargs)
+  File "D:\AgenticAI\HR Policy Assistant\.venv\Lib\site-packages\openevals\utils.py", line 209, in _run_scorer
+    score = scorer(**kwargs)
+  File "D:\AgenticAI\HR Policy Assistant\.venv\Lib\site-packages\openevals\llm.py", line 295, in get_score
+    response = judge_with_structured_output.invoke(normalized_messages)  # type: ignore
+  File "D:\AgenticAI\HR Policy Assistant\.venv\Lib\site-packages\langchain_core\runnables\base.py", line 3478, in invoke
+    input_ = context.run(step.invoke, input_, config, **kwargs)
+  File "D:\AgenticAI\HR Policy Assistant\.venv\Lib\site-packages\langchain_core\runnables\base.py", line 6006, in invoke
+    return self.bound.invoke(
+           ~~~~~~~~~~~~~~~~~^
+        input,
+        ^^^^^^
+        self._merge_configs(config),
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+        **{**self.kwargs, **kwargs},
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+  File "D:\AgenticAI\HR Policy Assistant\.venv\Lib\site-packages\langchain_core\language_models\chat_models.py", line 581, in invoke
+    self.generate_prompt(
+    ~~~~~~~~~~~~~~~~~~~~^
+        [self._convert_input(input)],
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    ...<6 lines>...
+        **kwargs,
+        ^^^^^^^^^
+    ).generations[0][0],
+    ^
+  File "D:\AgenticAI\HR Policy Assistant\.venv\Lib\site-packages\langchain_core\language_models\chat_models.py", line 2099, in generate_prompt
+    return self.generate(prompt_messages, stop=stop, callbacks=callbacks, **kwargs)
+           ~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\AgenticAI\HR Policy Assistant\.venv\Lib\site-packages\langchain_core\language_models\chat_models.py", line 1839, in generate
+    self._generate_with_cache(
+    ~~~~~~~~~~~~~~~~~~~~~~~~~^
+        m,
+        ^^
+    ...<2 lines>...
+        **kwargs,
+        ^^^^^^^^^
+    )
+    ^
+  File "D:\AgenticAI\HR Policy Assistant\.venv\Lib\site-packages\langchain_core\language_models\chat_models.py", line 2256, in _generate_with_cache
+    result = self._generate(
+        messages, stop=stop, run_manager=run_manager, **kwargs
+    )
+  File "D:\AgenticAI\HR Policy Assistant\.venv\Lib\site-packages\langchain_openai\chat_models\base.py", line 2076, in _generate
+    _handle_openai_api_error(e)
+    ~~~~~~~~~~~~~~~~~~~~~~~~^^^
+  File "D:\AgenticAI\HR Policy Assistant\.venv\Lib\site-packages\langchain_openai\chat_models\base.py", line 760, in _handle_openai_api_error
+    raise OpenAIAuthenticationError(
+        message=e.message, response=e.response, body=e.body
+    ) from e
+langchain_openai.chat_models.base.OpenAIAuthenticationError: Error code: 401 - Portkey Error: Invalid API Key. Error Code: 03
+2026-12-16 19:36:21,327 | INFO | httpx2 | HTTP Request: POST https://api.portkey.ai/v1/chat/completions "HTTP/1.1 401 Unauthorized"
+2026-12-16 19:36:21,360 | ERROR | langsmith.evaluation._runner | Error running evaluator <DynamicRunEvaluator groundedness_evaluator> on run 01a27f2c-3412-7126-995a-98101c5fbefb: OpenAIAuthenticationError('Error code: 401 - Portkey Error: Invalid API Key. Error Code: 03')
+Traceback (most recent call last):
+  File "D:\AgenticAI\HR Policy Assistant\.venv\Lib\site-packages\langchain_openai\chat_models\base.py", line 2034, in _generate
+    self.root_client.chat.completions.with_raw_response.parse(**payload)
+    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^
+  File "D:\AgenticAI\HR Policy Assistant\.venv\Lib\site-packages\openai\_legacy_response.py", line 368, in wrapped
+    return cast(LegacyAPIResponse[R], func(*args, **kwargs))
+                                      ~~~~^^^^^^^^^^^^^^^^^
+  File "D:\AgenticAI\HR Policy Assistant\.venv\Lib\site-packages\openai\resources\chat\completions\completions.py", line 176, in parse
+    return parse(
+        self,
+    ...<39 lines>...
+        timeout=timeout,
+    )
+  File "D:\AgenticAI\HR Policy Assistant\.venv\Lib\site-packages\openai\lib\_chat_completion_resources.py", line 101, in parse
+    return resource._post(
+           ~~~~~~~~~~~~~~^
+        "/chat/completions",
+        ^^^^^^^^^^^^^^^^^^^^
+    ...<53 lines>...
+        stream=False,
+        ^^^^^^^^^^^^^
+    )
+    ^
+  File "D:\AgenticAI\HR Policy Assistant\.venv\Lib\site-packages\openai\_base_client.py", line 1640, in post
+    return cast(ResponseT, self.request(cast_to, opts, stream=stream, stream_cls=stream_cls))
+                           ~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\AgenticAI\HR Policy Assistant\.venv\Lib\site-packages\openai\_base_client.py", line 1251, in request
+    result, response = self._request_with_retries(
+                       ~~~~~~~~~~~~~~~~~~~~~~~~~~^
+        cast_to, options, stream=stream, stream_cls=stream_cls, observation=observation
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+  File "D:\AgenticAI\HR Policy Assistant\.venv\Lib\site-packages\openai\_base_client.py", line 1399, in _request_with_retries
+    raise self._make_status_error_from_response(err.response) from None
+openai.AuthenticationError: Error code: 401 - Portkey Error: Invalid API Key. Error Code: 03
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "D:\AgenticAI\HR Policy Assistant\.venv\Lib\site-packages\langsmith\evaluation\_runner.py", line 1704, in _run_evaluators
+    evaluator_response = evaluator.evaluate_run(  # type: ignore[call-arg]
+        run=run,
+        example=example,
+        evaluator_run_id=evaluator_run_id,
+    )
+  File "D:\AgenticAI\HR Policy Assistant\.venv\Lib\site-packages\langsmith\evaluation\evaluator.py", line 353, in evaluate_run
+    result = self.func(
+        run,
+        example,
+        langsmith_extra={"run_id": evaluator_run_id, "metadata": metadata},
+    )
+  File "D:\AgenticAI\HR Policy Assistant\.venv\Lib\site-packages\langsmith\run_helpers.py", line 808, in wrapper
+    function_result = run_container["context"].run(func, *args, **kwargs)
+  File "D:\AgenticAI\HR Policy Assistant\.venv\Lib\site-packages\langsmith\evaluation\evaluator.py", line 735, in wrapper
+    return func(*args, **kwargs)
+  File "D:\AgenticAI\HR Policy Assistant\hr_assistant\evaluation.py", line 139, in groundedness_evaluator
+    return groundedness_judge(outputs={"answer": outputs["answer"]}, context=outputs["context"])
+  File "D:\AgenticAI\HR Policy Assistant\.venv\Lib\site-packages\openevals\llm.py", line 652, in _wrapped_evaluator
+    res = _run_evaluator_untyped(
+        run_name=run_name,
+    ...<7 lines>...
+        **kwargs,
+    )
+  File "D:\AgenticAI\HR Policy Assistant\.venv\Lib\site-packages\openevals\utils.py", line 296, in _run_evaluator_untyped
+    results = _run_scorer(**kwargs)
+  File "D:\AgenticAI\HR Policy Assistant\.venv\Lib\site-packages\langsmith\run_helpers.py", line 808, in wrapper
+    function_result = run_container["context"].run(func, *args, **kwargs)
+  File "D:\AgenticAI\HR Policy Assistant\.venv\Lib\site-packages\openevals\utils.py", line 209, in _run_scorer
+    score = scorer(**kwargs)
+  File "D:\AgenticAI\HR Policy Assistant\.venv\Lib\site-packages\openevals\llm.py", line 295, in get_score
+    response = judge_with_structured_output.invoke(normalized_messages)  # type: ignore
+  File "D:\AgenticAI\HR Policy Assistant\.venv\Lib\site-packages\langchain_core\runnables\base.py", line 3478, in invoke
+    input_ = context.run(step.invoke, input_, config, **kwargs)
+  File "D:\AgenticAI\HR Policy Assistant\.venv\Lib\site-packages\langchain_core\runnables\base.py", line 6006, in invoke
+    return self.bound.invoke(
+           ~~~~~~~~~~~~~~~~~^
+        input,
+        ^^^^^^
+        self._merge_configs(config),
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+        **{**self.kwargs, **kwargs},
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+  File "D:\AgenticAI\HR Policy Assistant\.venv\Lib\site-packages\langchain_core\language_models\chat_models.py", line 581, in invoke
+    self.generate_prompt(
+    ~~~~~~~~~~~~~~~~~~~~^
+        [self._convert_input(input)],
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    ...<6 lines>...
+        **kwargs,
+        ^^^^^^^^^
+    ).generations[0][0],
+    ^
+  File "D:\AgenticAI\HR Policy Assistant\.venv\Lib\site-packages\langchain_core\language_models\chat_models.py", line 2099, in generate_prompt
+    return self.generate(prompt_messages, stop=stop, callbacks=callbacks, **kwargs)
+           ~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\AgenticAI\HR Policy Assistant\.venv\Lib\site-packages\langchain_core\language_models\chat_models.py", line 1839, in generate
+    self._generate_with_cache(
+    ~~~~~~~~~~~~~~~~~~~~~~~~~^
+        m,
+        ^^
+    ...<2 lines>...
+        **kwargs,
+        ^^^^^^^^^
+    )
+    ^
+  File "D:\AgenticAI\HR Policy Assistant\.venv\Lib\site-packages\langchain_core\language_models\chat_models.py", line 2256, in _generate_with_cache
+    result = self._generate(
+        messages, stop=stop, run_manager=run_manager, **kwargs
+    )
+  File "D:\AgenticAI\HR Policy Assistant\.venv\Lib\site-packages\langchain_openai\chat_models\base.py", line 2076, in _generate
+    _handle_openai_api_error(e)
+    ~~~~~~~~~~~~~~~~~~~~~~~~^^^
+  File "D:\AgenticAI\HR Policy Assistant\.venv\Lib\site-packages\langchain_openai\chat_models\base.py", line 760, in _handle_openai_api_error
+    raise OpenAIAuthenticationError(
+        message=e.message, response=e.response, body=e.body
+    ) from e
+langchain_openai.chat_models.base.OpenAIAuthenticationError: Error code: 401 - Portkey Error: Invalid API Key. Error Code: 03
+2026-12-16 19:36:21,369 | INFO | hr_assistant.pipeline | User question: How many paid sick days do I get per year?
+2026-12-16 19:36:21,416 | INFO | httpx | HTTP Request: POST https://api.groq.com/openai/v1/chat/completions "HTTP/1.1 429 Too Many Requests"
+2026-12-16 19:36:21,416 | INFO | groq._base_client | Retrying request to /openai/v1/chat/completions in 20.000000 seconds
+2026-12-16 19:36:43,678 | INFO | httpx | HTTP Request: POST https://api.groq.com/openai/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-16 19:36:44,181 | INFO | httpx | HTTP Request: POST https://api.groq.com/openai/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-16 19:36:44,189 | INFO | hr_assistant.tools | search_hr_policy called with query: paid sick days per year
+2026-12-16 19:36:48,868 | INFO | hr_assistant.tools | Found 3 matching chunk(s)
+2026-12-16 19:36:49,466 | INFO | httpx | HTTP Request: POST https://api.groq.com/openai/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-16 19:36:49,470 | INFO | hr_assistant.pipeline | Final answer: You’re entitled to **10 paid sick days per calendar year**. If you need more than two consecutive days off, a medical certificate is required.
+2026-12-16 19:36:49,546 | INFO | httpx | HTTP Request: POST https://api.groq.com/openai/v1/chat/completions "HTTP/1.1 429 Too Many Requests"
+2026-12-16 19:36:49,546 | INFO | groq._base_client | Retrying request to /openai/v1/chat/completions in 20.000000 seconds
+2026-12-16 19:37:09,834 | INFO | httpx | HTTP Request: POST https://api.groq.com/openai/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-16 19:37:18,722 | INFO | httpx2 | HTTP Request: POST https://api.portkey.ai/v1/chat/completions "HTTP/1.1 401 Unauthorized"
+2026-12-16 19:37:18,773 | ERROR | langsmith.evaluation._runner | Error running evaluator <DynamicRunEvaluator _wrapped_evaluator> on run 01a27f2c-f0b9-7cfc-9364-3755fe58d803: OpenAIAuthenticationError('Error code: 401 - Portkey Error: Invalid API Key. Error Code: 03')
+Traceback (most recent call last):
+  File "D:\AgenticAI\HR Policy Assistant\.venv\Lib\site-packages\langchain_openai\chat_models\base.py", line 2034, in _generate
+    self.root_client.chat.completions.with_raw_response.parse(**payload)
+    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^
+  File "D:\AgenticAI\HR Policy Assistant\.venv\Lib\site-packages\openai\_legacy_response.py", line 368, in wrapped
+    return cast(LegacyAPIResponse[R], func(*args, **kwargs))
+                                      ~~~~^^^^^^^^^^^^^^^^^
+  File "D:\AgenticAI\HR Policy Assistant\.venv\Lib\site-packages\openai\resources\chat\completions\completions.py", line 176, in parse
+    return parse(
+        self,
+    ...<39 lines>...
+        timeout=timeout,
+    )
+  File "D:\AgenticAI\HR Policy Assistant\.venv\Lib\site-packages\openai\lib\_chat_completion_resources.py", line 101, in parse
+    return resource._post(
+           ~~~~~~~~~~~~~~^
+        "/chat/completions",
+        ^^^^^^^^^^^^^^^^^^^^
+    ...<53 lines>...
+        stream=False,
+        ^^^^^^^^^^^^^
+    )
+    ^
+  File "D:\AgenticAI\HR Policy Assistant\.venv\Lib\site-packages\openai\_base_client.py", line 1640, in post
+    return cast(ResponseT, self.request(cast_to, opts, stream=stream, stream_cls=stream_cls))
+                           ~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\AgenticAI\HR Policy Assistant\.venv\Lib\site-packages\openai\_base_client.py", line 1251, in request
+    result, response = self._request_with_retries(
+                       ~~~~~~~~~~~~~~~~~~~~~~~~~~^
+        cast_to, options, stream=stream, stream_cls=stream_cls, observation=observation
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+  File "D:\AgenticAI\HR Policy Assistant\.venv\Lib\site-packages\openai\_base_client.py", line 1399, in _request_with_retries
+    raise self._make_status_error_from_response(err.response) from None
+openai.AuthenticationError: Error code: 401 - Portkey Error: Invalid API Key. Error Code: 03
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "D:\AgenticAI\HR Policy Assistant\.venv\Lib\site-packages\langsmith\evaluation\_runner.py", line 1704, in _run_evaluators
+    evaluator_response = evaluator.evaluate_run(  # type: ignore[call-arg]
+        run=run,
+        example=example,
+        evaluator_run_id=evaluator_run_id,
+    )
+  File "D:\AgenticAI\HR Policy Assistant\.venv\Lib\site-packages\langsmith\evaluation\evaluator.py", line 353, in evaluate_run
+    result = self.func(
+        run,
+        example,
+        langsmith_extra={"run_id": evaluator_run_id, "metadata": metadata},
+    )
+  File "D:\AgenticAI\HR Policy Assistant\.venv\Lib\site-packages\langsmith\run_helpers.py", line 808, in wrapper
+    function_result = run_container["context"].run(func, *args, **kwargs)
+  File "D:\AgenticAI\HR Policy Assistant\.venv\Lib\site-packages\langsmith\evaluation\evaluator.py", line 735, in wrapper
+    return func(*args, **kwargs)
+  File "D:\AgenticAI\HR Policy Assistant\.venv\Lib\site-packages\openevals\llm.py", line 652, in _wrapped_evaluator
+    res = _run_evaluator_untyped(
+        run_name=run_name,
+    ...<7 lines>...
+        **kwargs,
+    )
+  File "D:\AgenticAI\HR Policy Assistant\.venv\Lib\site-packages\openevals\utils.py", line 296, in _run_evaluator_untyped
+    results = _run_scorer(**kwargs)
+  File "D:\AgenticAI\HR Policy Assistant\.venv\Lib\site-packages\langsmith\run_helpers.py", line 808, in wrapper
+    function_result = run_container["context"].run(func, *args, **kwargs)
+  File "D:\AgenticAI\HR Policy Assistant\.venv\Lib\site-packages\openevals\utils.py", line 209, in _run_scorer
+    score = scorer(**kwargs)
+  File "D:\AgenticAI\HR Policy Assistant\.venv\Lib\site-packages\openevals\llm.py", line 295, in get_score
+    response = judge_with_structured_output.invoke(normalized_messages)  # type: ignore
+  File "D:\AgenticAI\HR Policy Assistant\.venv\Lib\site-packages\langchain_core\runnables\base.py", line 3478, in invoke
+    input_ = context.run(step.invoke, input_, config, **kwargs)
+  File "D:\AgenticAI\HR Policy Assistant\.venv\Lib\site-packages\langchain_core\runnables\base.py", line 6006, in invoke
+    return self.bound.invoke(
+           ~~~~~~~~~~~~~~~~~^
+        input,
+        ^^^^^^
+        self._merge_configs(config),
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+        **{**self.kwargs, **kwargs},
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+  File "D:\AgenticAI\HR Policy Assistant\.venv\Lib\site-packages\langchain_core\language_models\chat_models.py", line 581, in invoke
+    self.generate_prompt(
+    ~~~~~~~~~~~~~~~~~~~~^
+        [self._convert_input(input)],
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    ...<6 lines>...
+        **kwargs,
+        ^^^^^^^^^
+    ).generations[0][0],
+    ^
+  File "D:\AgenticAI\HR Policy Assistant\.venv\Lib\site-packages\langchain_core\language_models\chat_models.py", line 2099, in generate_prompt
+    return self.generate(prompt_messages, stop=stop, callbacks=callbacks, **kwargs)
+           ~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\AgenticAI\HR Policy Assistant\.venv\Lib\site-packages\langchain_core\language_models\chat_models.py", line 1839, in generate
+    self._generate_with_cache(
+    ~~~~~~~~~~~~~~~~~~~~~~~~~^
+        m,
+        ^^
+    ...<2 lines>...
+        **kwargs,
+        ^^^^^^^^^
+    )
+    ^
+  File "D:\AgenticAI\HR Policy Assistant\.venv\Lib\site-packages\langchain_core\language_models\chat_models.py", line 2256, in _generate_with_cache
+    result = self._generate(
+        messages, stop=stop, run_manager=run_manager, **kwargs
+    )
+  File "D:\AgenticAI\HR Policy Assistant\.venv\Lib\site-packages\langchain_openai\chat_models\base.py", line 2076, in _generate
+    _handle_openai_api_error(e)
+    ~~~~~~~~~~~~~~~~~~~~~~~~^^^
+  File "D:\AgenticAI\HR Policy Assistant\.venv\Lib\site-packages\langchain_openai\chat_models\base.py", line 760, in _handle_openai_api_error
+    raise OpenAIAuthenticationError(
+        message=e.message, response=e.response, body=e.body
+    ) from e
+langchain_openai.chat_models.base.OpenAIAuthenticationError: Error code: 401 - Portkey Error: Invalid API Key. Error Code: 03
+2026-12-16 19:37:19,131 | INFO | httpx2 | HTTP Request: POST https://api.portkey.ai/v1/chat/completions "HTTP/1.1 401 Unauthorized"
+2026-12-16 19:37:19,168 | ERROR | langsmith.evaluation._runner | Error running evaluator <DynamicRunEvaluator groundedness_evaluator> on run 01a27f2c-f0b9-7cfc-9364-3755fe58d803: OpenAIAuthenticationError('Error code: 401 - Portkey Error: Invalid API Key. Error Code: 03')
+Traceback (most recent call last):
+  File "D:\AgenticAI\HR Policy Assistant\.venv\Lib\site-packages\langchain_openai\chat_models\base.py", line 2034, in _generate
+    self.root_client.chat.completions.with_raw_response.parse(**payload)
+    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^
+  File "D:\AgenticAI\HR Policy Assistant\.venv\Lib\site-packages\openai\_legacy_response.py", line 368, in wrapped
+    return cast(LegacyAPIResponse[R], func(*args, **kwargs))
+                                      ~~~~^^^^^^^^^^^^^^^^^
+  File "D:\AgenticAI\HR Policy Assistant\.venv\Lib\site-packages\openai\resources\chat\completions\completions.py", line 176, in parse
+    return parse(
+        self,
+    ...<39 lines>...
+        timeout=timeout,
+    )
+  File "D:\AgenticAI\HR Policy Assistant\.venv\Lib\site-packages\openai\lib\_chat_completion_resources.py", line 101, in parse
+    return resource._post(
+           ~~~~~~~~~~~~~~^
+        "/chat/completions",
+        ^^^^^^^^^^^^^^^^^^^^
+    ...<53 lines>...
+        stream=False,
+        ^^^^^^^^^^^^^
+    )
+    ^
+  File "D:\AgenticAI\HR Policy Assistant\.venv\Lib\site-packages\openai\_base_client.py", line 1640, in post
+    return cast(ResponseT, self.request(cast_to, opts, stream=stream, stream_cls=stream_cls))
+                           ~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\AgenticAI\HR Policy Assistant\.venv\Lib\site-packages\openai\_base_client.py", line 1251, in request
+    result, response = self._request_with_retries(
+                       ~~~~~~~~~~~~~~~~~~~~~~~~~~^
+        cast_to, options, stream=stream, stream_cls=stream_cls, observation=observation
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+  File "D:\AgenticAI\HR Policy Assistant\.venv\Lib\site-packages\openai\_base_client.py", line 1399, in _request_with_retries
+    raise self._make_status_error_from_response(err.response) from None
+openai.AuthenticationError: Error code: 401 - Portkey Error: Invalid API Key. Error Code: 03
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "D:\AgenticAI\HR Policy Assistant\.venv\Lib\site-packages\langsmith\evaluation\_runner.py", line 1704, in _run_evaluators
+    evaluator_response = evaluator.evaluate_run(  # type: ignore[call-arg]
+        run=run,
+        example=example,
+        evaluator_run_id=evaluator_run_id,
+    )
+  File "D:\AgenticAI\HR Policy Assistant\.venv\Lib\site-packages\langsmith\evaluation\evaluator.py", line 353, in evaluate_run
+    result = self.func(
+        run,
+        example,
+        langsmith_extra={"run_id": evaluator_run_id, "metadata": metadata},
+    )
+  File "D:\AgenticAI\HR Policy Assistant\.venv\Lib\site-packages\langsmith\run_helpers.py", line 808, in wrapper
+    function_result = run_container["context"].run(func, *args, **kwargs)
+  File "D:\AgenticAI\HR Policy Assistant\.venv\Lib\site-packages\langsmith\evaluation\evaluator.py", line 735, in wrapper
+    return func(*args, **kwargs)
+  File "D:\AgenticAI\HR Policy Assistant\hr_assistant\evaluation.py", line 139, in groundedness_evaluator
+    return groundedness_judge(outputs={"answer": outputs["answer"]}, context=outputs["context"])
+  File "D:\AgenticAI\HR Policy Assistant\.venv\Lib\site-packages\openevals\llm.py", line 652, in _wrapped_evaluator
+    res = _run_evaluator_untyped(
+        run_name=run_name,
+    ...<7 lines>...
+        **kwargs,
+    )
+  File "D:\AgenticAI\HR Policy Assistant\.venv\Lib\site-packages\openevals\utils.py", line 296, in _run_evaluator_untyped
+    results = _run_scorer(**kwargs)
+  File "D:\AgenticAI\HR Policy Assistant\.venv\Lib\site-packages\langsmith\run_helpers.py", line 808, in wrapper
+    function_result = run_container["context"].run(func, *args, **kwargs)
+  File "D:\AgenticAI\HR Policy Assistant\.venv\Lib\site-packages\openevals\utils.py", line 209, in _run_scorer
+    score = scorer(**kwargs)
+  File "D:\AgenticAI\HR Policy Assistant\.venv\Lib\site-packages\openevals\llm.py", line 295, in get_score
+    response = judge_with_structured_output.invoke(normalized_messages)  # type: ignore
+  File "D:\AgenticAI\HR Policy Assistant\.venv\Lib\site-packages\langchain_core\runnables\base.py", line 3478, in invoke
+    input_ = context.run(step.invoke, input_, config, **kwargs)
+  File "D:\AgenticAI\HR Policy Assistant\.venv\Lib\site-packages\langchain_core\runnables\base.py", line 6006, in invoke
+    return self.bound.invoke(
+           ~~~~~~~~~~~~~~~~~^
+        input,
+        ^^^^^^
+        self._merge_configs(config),
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+        **{**self.kwargs, **kwargs},
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+  File "D:\AgenticAI\HR Policy Assistant\.venv\Lib\site-packages\langchain_core\language_models\chat_models.py", line 581, in invoke
+    self.generate_prompt(
+    ~~~~~~~~~~~~~~~~~~~~^
+        [self._convert_input(input)],
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    ...<6 lines>...
+        **kwargs,
+        ^^^^^^^^^
+    ).generations[0][0],
+    ^
+  File "D:\AgenticAI\HR Policy Assistant\.venv\Lib\site-packages\langchain_core\language_models\chat_models.py", line 2099, in generate_prompt
+    return self.generate(prompt_messages, stop=stop, callbacks=callbacks, **kwargs)
+           ~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\AgenticAI\HR Policy Assistant\.venv\Lib\site-packages\langchain_core\language_models\chat_models.py", line 1839, in generate
+    self._generate_with_cache(
+    ~~~~~~~~~~~~~~~~~~~~~~~~~^
+        m,
+        ^^
+    ...<2 lines>...
+        **kwargs,
+        ^^^^^^^^^
+    )
+    ^
+  File "D:\AgenticAI\HR Policy Assistant\.venv\Lib\site-packages\langchain_core\language_models\chat_models.py", line 2256, in _generate_with_cache
+    result = self._generate(
+        messages, stop=stop, run_manager=run_manager, **kwargs
+    )
+  File "D:\AgenticAI\HR Policy Assistant\.venv\Lib\site-packages\langchain_openai\chat_models\base.py", line 2076, in _generate
+    _handle_openai_api_error(e)
+    ~~~~~~~~~~~~~~~~~~~~~~~~^^^
+  File "D:\AgenticAI\HR Policy Assistant\.venv\Lib\site-packages\langchain_openai\chat_models\base.py", line 760, in _handle_openai_api_error
+    raise OpenAIAuthenticationError(
+        message=e.message, response=e.response, body=e.body
+    ) from e
+langchain_openai.chat_models.base.OpenAIAuthenticationError: Error code: 401 - Portkey Error: Invalid API Key. Error Code: 03
+2026-12-16 19:37:19,182 | INFO | hr_assistant.pipeline | User question: Within how many days must reimbursement claims be submitted?
+2026-12-16 19:37:19,262 | INFO | httpx | HTTP Request: POST https://api.groq.com/openai/v1/chat/completions "HTTP/1.1 429 Too Many Requests"
+2026-12-16 19:37:19,263 | INFO | groq._base_client | Retrying request to /openai/v1/chat/completions in 20.000000 seconds
+2026-12-16 19:37:39,513 | INFO | httpx | HTTP Request: POST https://api.groq.com/openai/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-16 19:37:40,031 | INFO | httpx | HTTP Request: POST https://api.groq.com/openai/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-16 19:37:40,041 | INFO | hr_assistant.tools | search_hr_policy called with query: Within how many days must reimbursement claims be submitted?
+2026-12-16 19:37:44,584 | INFO | hr_assistant.tools | Found 3 matching chunk(s)
+2026-12-16 19:37:44,874 | INFO | httpx | HTTP Request: POST https://api.groq.com/openai/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-16 19:37:44,878 | INFO | hr_assistant.pipeline | Final answer: All reimbursement claims must be submitted with valid bills **within 30 days of the expense**.
+2026-12-16 19:37:44,948 | INFO | httpx | HTTP Request: POST https://api.groq.com/openai/v1/chat/completions "HTTP/1.1 429 Too Many Requests"
+2026-12-16 19:37:44,949 | INFO | groq._base_client | Retrying request to /openai/v1/chat/completions in 20.000000 seconds
+2026-12-16 19:38:06,251 | INFO | httpx | HTTP Request: POST https://api.groq.com/openai/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-16 19:38:14,940 | INFO | httpx2 | HTTP Request: POST https://api.portkey.ai/v1/chat/completions "HTTP/1.1 401 Unauthorized"
+2026-12-16 19:38:14,957 | ERROR | langsmith.evaluation._runner | Error running evaluator <DynamicRunEvaluator _wrapped_evaluator> on run 01a27f2d-d28d-7c28-a7d2-b19d0dc3cdb8: OpenAIAuthenticationError('Error code: 401 - Portkey Error: Invalid API Key. Error Code: 03')
+Traceback (most recent call last):
+  File "D:\AgenticAI\HR Policy Assistant\.venv\Lib\site-packages\langchain_openai\chat_models\base.py", line 2034, in _generate
+    self.root_client.chat.completions.with_raw_response.parse(**payload)
+    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^
+  File "D:\AgenticAI\HR Policy Assistant\.venv\Lib\site-packages\openai\_legacy_response.py", line 368, in wrapped
+    return cast(LegacyAPIResponse[R], func(*args, **kwargs))
+                                      ~~~~^^^^^^^^^^^^^^^^^
+  File "D:\AgenticAI\HR Policy Assistant\.venv\Lib\site-packages\openai\resources\chat\completions\completions.py", line 176, in parse
+    return parse(
+        self,
+    ...<39 lines>...
+        timeout=timeout,
+    )
+  File "D:\AgenticAI\HR Policy Assistant\.venv\Lib\site-packages\openai\lib\_chat_completion_resources.py", line 101, in parse
+    return resource._post(
+           ~~~~~~~~~~~~~~^
+        "/chat/completions",
+        ^^^^^^^^^^^^^^^^^^^^
+    ...<53 lines>...
+        stream=False,
+        ^^^^^^^^^^^^^
+    )
+    ^
+  File "D:\AgenticAI\HR Policy Assistant\.venv\Lib\site-packages\openai\_base_client.py", line 1640, in post
+    return cast(ResponseT, self.request(cast_to, opts, stream=stream, stream_cls=stream_cls))
+                           ~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\AgenticAI\HR Policy Assistant\.venv\Lib\site-packages\openai\_base_client.py", line 1251, in request
+    result, response = self._request_with_retries(
+                       ~~~~~~~~~~~~~~~~~~~~~~~~~~^
+        cast_to, options, stream=stream, stream_cls=stream_cls, observation=observation
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+  File "D:\AgenticAI\HR Policy Assistant\.venv\Lib\site-packages\openai\_base_client.py", line 1399, in _request_with_retries
+    raise self._make_status_error_from_response(err.response) from None
+openai.AuthenticationError: Error code: 401 - Portkey Error: Invalid API Key. Error Code: 03
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "D:\AgenticAI\HR Policy Assistant\.venv\Lib\site-packages\langsmith\evaluation\_runner.py", line 1704, in _run_evaluators
+    evaluator_response = evaluator.evaluate_run(  # type: ignore[call-arg]
+        run=run,
+        example=example,
+        evaluator_run_id=evaluator_run_id,
+    )
+  File "D:\AgenticAI\HR Policy Assistant\.venv\Lib\site-packages\langsmith\evaluation\evaluator.py", line 353, in evaluate_run
+    result = self.func(
+        run,
+        example,
+        langsmith_extra={"run_id": evaluator_run_id, "metadata": metadata},
+    )
+  File "D:\AgenticAI\HR Policy Assistant\.venv\Lib\site-packages\langsmith\run_helpers.py", line 808, in wrapper
+    function_result = run_container["context"].run(func, *args, **kwargs)
+  File "D:\AgenticAI\HR Policy Assistant\.venv\Lib\site-packages\langsmith\evaluation\evaluator.py", line 735, in wrapper
+    return func(*args, **kwargs)
+  File "D:\AgenticAI\HR Policy Assistant\.venv\Lib\site-packages\openevals\llm.py", line 652, in _wrapped_evaluator
+    res = _run_evaluator_untyped(
+        run_name=run_name,
+    ...<7 lines>...
+        **kwargs,
+    )
+  File "D:\AgenticAI\HR Policy Assistant\.venv\Lib\site-packages\openevals\utils.py", line 296, in _run_evaluator_untyped
+    results = _run_scorer(**kwargs)
+  File "D:\AgenticAI\HR Policy Assistant\.venv\Lib\site-packages\langsmith\run_helpers.py", line 808, in wrapper
+    function_result = run_container["context"].run(func, *args, **kwargs)
+  File "D:\AgenticAI\HR Policy Assistant\.venv\Lib\site-packages\openevals\utils.py", line 209, in _run_scorer
+    score = scorer(**kwargs)
+  File "D:\AgenticAI\HR Policy Assistant\.venv\Lib\site-packages\openevals\llm.py", line 295, in get_score
+    response = judge_with_structured_output.invoke(normalized_messages)  # type: ignore
+  File "D:\AgenticAI\HR Policy Assistant\.venv\Lib\site-packages\langchain_core\runnables\base.py", line 3478, in invoke
+    input_ = context.run(step.invoke, input_, config, **kwargs)
+  File "D:\AgenticAI\HR Policy Assistant\.venv\Lib\site-packages\langchain_core\runnables\base.py", line 6006, in invoke
+    return self.bound.invoke(
+           ~~~~~~~~~~~~~~~~~^
+        input,
+        ^^^^^^
+        self._merge_configs(config),
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+        **{**self.kwargs, **kwargs},
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+  File "D:\AgenticAI\HR Policy Assistant\.venv\Lib\site-packages\langchain_core\language_models\chat_models.py", line 581, in invoke
+    self.generate_prompt(
+    ~~~~~~~~~~~~~~~~~~~~^
+        [self._convert_input(input)],
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    ...<6 lines>...
+        **kwargs,
+        ^^^^^^^^^
+    ).generations[0][0],
+    ^
+  File "D:\AgenticAI\HR Policy Assistant\.venv\Lib\site-packages\langchain_core\language_models\chat_models.py", line 2099, in generate_prompt
+    return self.generate(prompt_messages, stop=stop, callbacks=callbacks, **kwargs)
+           ~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\AgenticAI\HR Policy Assistant\.venv\Lib\site-packages\langchain_core\language_models\chat_models.py", line 1839, in generate
+    self._generate_with_cache(
+    ~~~~~~~~~~~~~~~~~~~~~~~~~^
+        m,
+        ^^
+    ...<2 lines>...
+        **kwargs,
+        ^^^^^^^^^
+    )
+    ^
+  File "D:\AgenticAI\HR Policy Assistant\.venv\Lib\site-packages\langchain_core\language_models\chat_models.py", line 2256, in _generate_with_cache
+    result = self._generate(
+        messages, stop=stop, run_manager=run_manager, **kwargs
+    )
+  File "D:\AgenticAI\HR Policy Assistant\.venv\Lib\site-packages\langchain_openai\chat_models\base.py", line 2076, in _generate
+    _handle_openai_api_error(e)
+    ~~~~~~~~~~~~~~~~~~~~~~~~^^^
+  File "D:\AgenticAI\HR Policy Assistant\.venv\Lib\site-packages\langchain_openai\chat_models\base.py", line 760, in _handle_openai_api_error
+    raise OpenAIAuthenticationError(
+        message=e.message, response=e.response, body=e.body
+    ) from e
+langchain_openai.chat_models.base.OpenAIAuthenticationError: Error code: 401 - Portkey Error: Invalid API Key. Error Code: 03
+2026-12-16 19:38:15,284 | INFO | httpx2 | HTTP Request: POST https://api.portkey.ai/v1/chat/completions "HTTP/1.1 401 Unauthorized"
+2026-12-16 19:38:15,314 | ERROR | langsmith.evaluation._runner | Error running evaluator <DynamicRunEvaluator groundedness_evaluator> on run 01a27f2d-d28d-7c28-a7d2-b19d0dc3cdb8: OpenAIAuthenticationError('Error code: 401 - Portkey Error: Invalid API Key. Error Code: 03')
+Traceback (most recent call last):
+  File "D:\AgenticAI\HR Policy Assistant\.venv\Lib\site-packages\langchain_openai\chat_models\base.py", line 2034, in _generate
+    self.root_client.chat.completions.with_raw_response.parse(**payload)
+    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^
+  File "D:\AgenticAI\HR Policy Assistant\.venv\Lib\site-packages\openai\_legacy_response.py", line 368, in wrapped
+    return cast(LegacyAPIResponse[R], func(*args, **kwargs))
+                                      ~~~~^^^^^^^^^^^^^^^^^
+  File "D:\AgenticAI\HR Policy Assistant\.venv\Lib\site-packages\openai\resources\chat\completions\completions.py", line 176, in parse
+    return parse(
+        self,
+    ...<39 lines>...
+        timeout=timeout,
+    )
+  File "D:\AgenticAI\HR Policy Assistant\.venv\Lib\site-packages\openai\lib\_chat_completion_resources.py", line 101, in parse
+    return resource._post(
+           ~~~~~~~~~~~~~~^
+        "/chat/completions",
+        ^^^^^^^^^^^^^^^^^^^^
+    ...<53 lines>...
+        stream=False,
+        ^^^^^^^^^^^^^
+    )
+    ^
+  File "D:\AgenticAI\HR Policy Assistant\.venv\Lib\site-packages\openai\_base_client.py", line 1640, in post
+    return cast(ResponseT, self.request(cast_to, opts, stream=stream, stream_cls=stream_cls))
+                           ~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\AgenticAI\HR Policy Assistant\.venv\Lib\site-packages\openai\_base_client.py", line 1251, in request
+    result, response = self._request_with_retries(
+                       ~~~~~~~~~~~~~~~~~~~~~~~~~~^
+        cast_to, options, stream=stream, stream_cls=stream_cls, observation=observation
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+  File "D:\AgenticAI\HR Policy Assistant\.venv\Lib\site-packages\openai\_base_client.py", line 1399, in _request_with_retries
+    raise self._make_status_error_from_response(err.response) from None
+openai.AuthenticationError: Error code: 401 - Portkey Error: Invalid API Key. Error Code: 03
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "D:\AgenticAI\HR Policy Assistant\.venv\Lib\site-packages\langsmith\evaluation\_runner.py", line 1704, in _run_evaluators
+    evaluator_response = evaluator.evaluate_run(  # type: ignore[call-arg]
+        run=run,
+        example=example,
+        evaluator_run_id=evaluator_run_id,
+    )
+  File "D:\AgenticAI\HR Policy Assistant\.venv\Lib\site-packages\langsmith\evaluation\evaluator.py", line 353, in evaluate_run
+    result = self.func(
+        run,
+        example,
+        langsmith_extra={"run_id": evaluator_run_id, "metadata": metadata},
+    )
+  File "D:\AgenticAI\HR Policy Assistant\.venv\Lib\site-packages\langsmith\run_helpers.py", line 808, in wrapper
+    function_result = run_container["context"].run(func, *args, **kwargs)
+  File "D:\AgenticAI\HR Policy Assistant\.venv\Lib\site-packages\langsmith\evaluation\evaluator.py", line 735, in wrapper
+    return func(*args, **kwargs)
+  File "D:\AgenticAI\HR Policy Assistant\hr_assistant\evaluation.py", line 139, in groundedness_evaluator
+    return groundedness_judge(outputs={"answer": outputs["answer"]}, context=outputs["context"])
+  File "D:\AgenticAI\HR Policy Assistant\.venv\Lib\site-packages\openevals\llm.py", line 652, in _wrapped_evaluator
+    res = _run_evaluator_untyped(
+        run_name=run_name,
+    ...<7 lines>...
+        **kwargs,
+    )
+  File "D:\AgenticAI\HR Policy Assistant\.venv\Lib\site-packages\openevals\utils.py", line 296, in _run_evaluator_untyped
+    results = _run_scorer(**kwargs)
+  File "D:\AgenticAI\HR Policy Assistant\.venv\Lib\site-packages\langsmith\run_helpers.py", line 808, in wrapper
+    function_result = run_container["context"].run(func, *args, **kwargs)
+  File "D:\AgenticAI\HR Policy Assistant\.venv\Lib\site-packages\openevals\utils.py", line 209, in _run_scorer
+    score = scorer(**kwargs)
+  File "D:\AgenticAI\HR Policy Assistant\.venv\Lib\site-packages\openevals\llm.py", line 295, in get_score
+    response = judge_with_structured_output.invoke(normalized_messages)  # type: ignore
+  File "D:\AgenticAI\HR Policy Assistant\.venv\Lib\site-packages\langchain_core\runnables\base.py", line 3478, in invoke
+    input_ = context.run(step.invoke, input_, config, **kwargs)
+  File "D:\AgenticAI\HR Policy Assistant\.venv\Lib\site-packages\langchain_core\runnables\base.py", line 6006, in invoke
+    return self.bound.invoke(
+           ~~~~~~~~~~~~~~~~~^
+        input,
+        ^^^^^^
+        self._merge_configs(config),
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+        **{**self.kwargs, **kwargs},
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+  File "D:\AgenticAI\HR Policy Assistant\.venv\Lib\site-packages\langchain_core\language_models\chat_models.py", line 581, in invoke
+    self.generate_prompt(
+    ~~~~~~~~~~~~~~~~~~~~^
+        [self._convert_input(input)],
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    ...<6 lines>...
+        **kwargs,
+        ^^^^^^^^^
+    ).generations[0][0],
+    ^
+  File "D:\AgenticAI\HR Policy Assistant\.venv\Lib\site-packages\langchain_core\language_models\chat_models.py", line 2099, in generate_prompt
+    return self.generate(prompt_messages, stop=stop, callbacks=callbacks, **kwargs)
+           ~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\AgenticAI\HR Policy Assistant\.venv\Lib\site-packages\langchain_core\language_models\chat_models.py", line 1839, in generate
+    self._generate_with_cache(
+    ~~~~~~~~~~~~~~~~~~~~~~~~~^
+        m,
+        ^^
+    ...<2 lines>...
+        **kwargs,
+        ^^^^^^^^^
+    )
+    ^
+  File "D:\AgenticAI\HR Policy Assistant\.venv\Lib\site-packages\langchain_core\language_models\chat_models.py", line 2256, in _generate_with_cache
+    result = self._generate(
+        messages, stop=stop, run_manager=run_manager, **kwargs
+    )
+  File "D:\AgenticAI\HR Policy Assistant\.venv\Lib\site-packages\langchain_openai\chat_models\base.py", line 2076, in _generate
+    _handle_openai_api_error(e)
+    ~~~~~~~~~~~~~~~~~~~~~~~~^^^
+  File "D:\AgenticAI\HR Policy Assistant\.venv\Lib\site-packages\langchain_openai\chat_models\base.py", line 760, in _handle_openai_api_error
+    raise OpenAIAuthenticationError(
+        message=e.message, response=e.response, body=e.body
+    ) from e
+langchain_openai.chat_models.base.OpenAIAuthenticationError: Error code: 401 - Portkey Error: Invalid API Key. Error Code: 03
+2026-12-16 19:38:15,330 | INFO | hr_assistant.pipeline | User question: Within how many days is full and final settlement processed after the last working day?
+2026-12-16 19:38:15,396 | INFO | httpx | HTTP Request: POST https://api.groq.com/openai/v1/chat/completions "HTTP/1.1 429 Too Many Requests"
+2026-12-16 19:38:15,398 | INFO | groq._base_client | Retrying request to /openai/v1/chat/completions in 20.000000 seconds
+2026-12-16 19:38:35,729 | INFO | httpx | HTTP Request: POST https://api.groq.com/openai/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-16 19:38:36,238 | INFO | httpx | HTTP Request: POST https://api.groq.com/openai/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-16 19:38:36,244 | INFO | hr_assistant.tools | search_hr_policy called with query: Within how many days is full and final settlement processed after the last working day?
+2026-12-16 19:38:40,485 | INFO | hr_assistant.tools | Found 3 matching chunk(s)
+2026-12-16 19:38:40,774 | INFO | httpx | HTTP Request: POST https://api.groq.com/openai/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-16 19:38:40,778 | INFO | hr_assistant.pipeline | Final answer: Full and final settlement is processed **within 45 days** of your last working day.
+2026-12-16 19:38:40,847 | INFO | httpx | HTTP Request: POST https://api.groq.com/openai/v1/chat/completions "HTTP/1.1 429 Too Many Requests"
+2026-12-16 19:38:40,848 | INFO | groq._base_client | Retrying request to /openai/v1/chat/completions in 20.000000 seconds
+2026-12-16 19:39:01,104 | INFO | httpx | HTTP Request: POST https://api.groq.com/openai/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-16 19:39:06,830 | INFO | httpx2 | HTTP Request: POST https://api.portkey.ai/v1/chat/completions "HTTP/1.1 401 Unauthorized"
+2026-12-16 19:39:06,877 | ERROR | langsmith.evaluation._runner | Error running evaluator <DynamicRunEvaluator _wrapped_evaluator> on run 01a27f2e-ade2-7d50-ad58-9ca849c9817b: OpenAIAuthenticationError('Error code: 401 - Portkey Error: Invalid API Key. Error Code: 03')
+Traceback (most recent call last):
+  File "D:\AgenticAI\HR Policy Assistant\.venv\Lib\site-packages\langchain_openai\chat_models\base.py", line 2034, in _generate
+    self.root_client.chat.completions.with_raw_response.parse(**payload)
+    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^
+  File "D:\AgenticAI\HR Policy Assistant\.venv\Lib\site-packages\openai\_legacy_response.py", line 368, in wrapped
+    return cast(LegacyAPIResponse[R], func(*args, **kwargs))
+                                      ~~~~^^^^^^^^^^^^^^^^^
+  File "D:\AgenticAI\HR Policy Assistant\.venv\Lib\site-packages\openai\resources\chat\completions\completions.py", line 176, in parse
+    return parse(
+        self,
+    ...<39 lines>...
+        timeout=timeout,
+    )
+  File "D:\AgenticAI\HR Policy Assistant\.venv\Lib\site-packages\openai\lib\_chat_completion_resources.py", line 101, in parse
+    return resource._post(
+           ~~~~~~~~~~~~~~^
+        "/chat/completions",
+        ^^^^^^^^^^^^^^^^^^^^
+    ...<53 lines>...
+        stream=False,
+        ^^^^^^^^^^^^^
+    )
+    ^
+  File "D:\AgenticAI\HR Policy Assistant\.venv\Lib\site-packages\openai\_base_client.py", line 1640, in post
+    return cast(ResponseT, self.request(cast_to, opts, stream=stream, stream_cls=stream_cls))
+                           ~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\AgenticAI\HR Policy Assistant\.venv\Lib\site-packages\openai\_base_client.py", line 1251, in request
+    result, response = self._request_with_retries(
+                       ~~~~~~~~~~~~~~~~~~~~~~~~~~^
+        cast_to, options, stream=stream, stream_cls=stream_cls, observation=observation
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+  File "D:\AgenticAI\HR Policy Assistant\.venv\Lib\site-packages\openai\_base_client.py", line 1399, in _request_with_retries
+    raise self._make_status_error_from_response(err.response) from None
+openai.AuthenticationError: Error code: 401 - Portkey Error: Invalid API Key. Error Code: 03
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "D:\AgenticAI\HR Policy Assistant\.venv\Lib\site-packages\langsmith\evaluation\_runner.py", line 1704, in _run_evaluators
+    evaluator_response = evaluator.evaluate_run(  # type: ignore[call-arg]
+        run=run,
+        example=example,
+        evaluator_run_id=evaluator_run_id,
+    )
+  File "D:\AgenticAI\HR Policy Assistant\.venv\Lib\site-packages\langsmith\evaluation\evaluator.py", line 353, in evaluate_run
+    result = self.func(
+        run,
+        example,
+        langsmith_extra={"run_id": evaluator_run_id, "metadata": metadata},
+    )
+  File "D:\AgenticAI\HR Policy Assistant\.venv\Lib\site-packages\langsmith\run_helpers.py", line 808, in wrapper
+    function_result = run_container["context"].run(func, *args, **kwargs)
+  File "D:\AgenticAI\HR Policy Assistant\.venv\Lib\site-packages\langsmith\evaluation\evaluator.py", line 735, in wrapper
+    return func(*args, **kwargs)
+  File "D:\AgenticAI\HR Policy Assistant\.venv\Lib\site-packages\openevals\llm.py", line 652, in _wrapped_evaluator
+    res = _run_evaluator_untyped(
+        run_name=run_name,
+    ...<7 lines>...
+        **kwargs,
+    )
+  File "D:\AgenticAI\HR Policy Assistant\.venv\Lib\site-packages\openevals\utils.py", line 296, in _run_evaluator_untyped
+    results = _run_scorer(**kwargs)
+  File "D:\AgenticAI\HR Policy Assistant\.venv\Lib\site-packages\langsmith\run_helpers.py", line 808, in wrapper
+    function_result = run_container["context"].run(func, *args, **kwargs)
+  File "D:\AgenticAI\HR Policy Assistant\.venv\Lib\site-packages\openevals\utils.py", line 209, in _run_scorer
+    score = scorer(**kwargs)
+  File "D:\AgenticAI\HR Policy Assistant\.venv\Lib\site-packages\openevals\llm.py", line 295, in get_score
+    response = judge_with_structured_output.invoke(normalized_messages)  # type: ignore
+  File "D:\AgenticAI\HR Policy Assistant\.venv\Lib\site-packages\langchain_core\runnables\base.py", line 3478, in invoke
+    input_ = context.run(step.invoke, input_, config, **kwargs)
+  File "D:\AgenticAI\HR Policy Assistant\.venv\Lib\site-packages\langchain_core\runnables\base.py", line 6006, in invoke
+    return self.bound.invoke(
+           ~~~~~~~~~~~~~~~~~^
+        input,
+        ^^^^^^
+        self._merge_configs(config),
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+        **{**self.kwargs, **kwargs},
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+  File "D:\AgenticAI\HR Policy Assistant\.venv\Lib\site-packages\langchain_core\language_models\chat_models.py", line 581, in invoke
+    self.generate_prompt(
+    ~~~~~~~~~~~~~~~~~~~~^
+        [self._convert_input(input)],
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    ...<6 lines>...
+        **kwargs,
+        ^^^^^^^^^
+    ).generations[0][0],
+    ^
+  File "D:\AgenticAI\HR Policy Assistant\.venv\Lib\site-packages\langchain_core\language_models\chat_models.py", line 2099, in generate_prompt
+    return self.generate(prompt_messages, stop=stop, callbacks=callbacks, **kwargs)
+           ~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\AgenticAI\HR Policy Assistant\.venv\Lib\site-packages\langchain_core\language_models\chat_models.py", line 1839, in generate
+    self._generate_with_cache(
+    ~~~~~~~~~~~~~~~~~~~~~~~~~^
+        m,
+        ^^
+    ...<2 lines>...
+        **kwargs,
+        ^^^^^^^^^
+    )
+    ^
+  File "D:\AgenticAI\HR Policy Assistant\.venv\Lib\site-packages\langchain_core\language_models\chat_models.py", line 2256, in _generate_with_cache
+    result = self._generate(
+        messages, stop=stop, run_manager=run_manager, **kwargs
+    )
+  File "D:\AgenticAI\HR Policy Assistant\.venv\Lib\site-packages\langchain_openai\chat_models\base.py", line 2076, in _generate
+    _handle_openai_api_error(e)
+    ~~~~~~~~~~~~~~~~~~~~~~~~^^^
+  File "D:\AgenticAI\HR Policy Assistant\.venv\Lib\site-packages\langchain_openai\chat_models\base.py", line 760, in _handle_openai_api_error
+    raise OpenAIAuthenticationError(
+        message=e.message, response=e.response, body=e.body
+    ) from e
+langchain_openai.chat_models.base.OpenAIAuthenticationError: Error code: 401 - Portkey Error: Invalid API Key. Error Code: 03
+2026-12-16 19:39:07,239 | INFO | httpx2 | HTTP Request: POST https://api.portkey.ai/v1/chat/completions "HTTP/1.1 401 Unauthorized"
+2026-12-16 19:39:07,280 | ERROR | langsmith.evaluation._runner | Error running evaluator <DynamicRunEvaluator groundedness_evaluator> on run 01a27f2e-ade2-7d50-ad58-9ca849c9817b: OpenAIAuthenticationError('Error code: 401 - Portkey Error: Invalid API Key. Error Code: 03')
+Traceback (most recent call last):
+  File "D:\AgenticAI\HR Policy Assistant\.venv\Lib\site-packages\langchain_openai\chat_models\base.py", line 2034, in _generate
+    self.root_client.chat.completions.with_raw_response.parse(**payload)
+    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^
+  File "D:\AgenticAI\HR Policy Assistant\.venv\Lib\site-packages\openai\_legacy_response.py", line 368, in wrapped
+    return cast(LegacyAPIResponse[R], func(*args, **kwargs))
+                                      ~~~~^^^^^^^^^^^^^^^^^
+  File "D:\AgenticAI\HR Policy Assistant\.venv\Lib\site-packages\openai\resources\chat\completions\completions.py", line 176, in parse
+    return parse(
+        self,
+    ...<39 lines>...
+        timeout=timeout,
+    )
+  File "D:\AgenticAI\HR Policy Assistant\.venv\Lib\site-packages\openai\lib\_chat_completion_resources.py", line 101, in parse
+    return resource._post(
+           ~~~~~~~~~~~~~~^
+        "/chat/completions",
+        ^^^^^^^^^^^^^^^^^^^^
+    ...<53 lines>...
+        stream=False,
+        ^^^^^^^^^^^^^
+    )
+    ^
+  File "D:\AgenticAI\HR Policy Assistant\.venv\Lib\site-packages\openai\_base_client.py", line 1640, in post
+    return cast(ResponseT, self.request(cast_to, opts, stream=stream, stream_cls=stream_cls))
+                           ~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\AgenticAI\HR Policy Assistant\.venv\Lib\site-packages\openai\_base_client.py", line 1251, in request
+    result, response = self._request_with_retries(
+                       ~~~~~~~~~~~~~~~~~~~~~~~~~~^
+        cast_to, options, stream=stream, stream_cls=stream_cls, observation=observation
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+  File "D:\AgenticAI\HR Policy Assistant\.venv\Lib\site-packages\openai\_base_client.py", line 1399, in _request_with_retries
+    raise self._make_status_error_from_response(err.response) from None
+openai.AuthenticationError: Error code: 401 - Portkey Error: Invalid API Key. Error Code: 03
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "D:\AgenticAI\HR Policy Assistant\.venv\Lib\site-packages\langsmith\evaluation\_runner.py", line 1704, in _run_evaluators
+    evaluator_response = evaluator.evaluate_run(  # type: ignore[call-arg]
+        run=run,
+        example=example,
+        evaluator_run_id=evaluator_run_id,
+    )
+  File "D:\AgenticAI\HR Policy Assistant\.venv\Lib\site-packages\langsmith\evaluation\evaluator.py", line 353, in evaluate_run
+    result = self.func(
+        run,
+        example,
+        langsmith_extra={"run_id": evaluator_run_id, "metadata": metadata},
+    )
+  File "D:\AgenticAI\HR Policy Assistant\.venv\Lib\site-packages\langsmith\run_helpers.py", line 808, in wrapper
+    function_result = run_container["context"].run(func, *args, **kwargs)
+  File "D:\AgenticAI\HR Policy Assistant\.venv\Lib\site-packages\langsmith\evaluation\evaluator.py", line 735, in wrapper
+    return func(*args, **kwargs)
+  File "D:\AgenticAI\HR Policy Assistant\hr_assistant\evaluation.py", line 139, in groundedness_evaluator
+    return groundedness_judge(outputs={"answer": outputs["answer"]}, context=outputs["context"])
+  File "D:\AgenticAI\HR Policy Assistant\.venv\Lib\site-packages\openevals\llm.py", line 652, in _wrapped_evaluator
+    res = _run_evaluator_untyped(
+        run_name=run_name,
+    ...<7 lines>...
+        **kwargs,
+    )
+  File "D:\AgenticAI\HR Policy Assistant\.venv\Lib\site-packages\openevals\utils.py", line 296, in _run_evaluator_untyped
+    results = _run_scorer(**kwargs)
+  File "D:\AgenticAI\HR Policy Assistant\.venv\Lib\site-packages\langsmith\run_helpers.py", line 808, in wrapper
+    function_result = run_container["context"].run(func, *args, **kwargs)
+  File "D:\AgenticAI\HR Policy Assistant\.venv\Lib\site-packages\openevals\utils.py", line 209, in _run_scorer
+    score = scorer(**kwargs)
+  File "D:\AgenticAI\HR Policy Assistant\.venv\Lib\site-packages\openevals\llm.py", line 295, in get_score
+    response = judge_with_structured_output.invoke(normalized_messages)  # type: ignore
+  File "D:\AgenticAI\HR Policy Assistant\.venv\Lib\site-packages\langchain_core\runnables\base.py", line 3478, in invoke
+    input_ = context.run(step.invoke, input_, config, **kwargs)
+  File "D:\AgenticAI\HR Policy Assistant\.venv\Lib\site-packages\langchain_core\runnables\base.py", line 6006, in invoke
+    return self.bound.invoke(
+           ~~~~~~~~~~~~~~~~~^
+        input,
+        ^^^^^^
+        self._merge_configs(config),
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+        **{**self.kwargs, **kwargs},
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+  File "D:\AgenticAI\HR Policy Assistant\.venv\Lib\site-packages\langchain_core\language_models\chat_models.py", line 581, in invoke
+    self.generate_prompt(
+    ~~~~~~~~~~~~~~~~~~~~^
+        [self._convert_input(input)],
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    ...<6 lines>...
+        **kwargs,
+        ^^^^^^^^^
+    ).generations[0][0],
+    ^
+  File "D:\AgenticAI\HR Policy Assistant\.venv\Lib\site-packages\langchain_core\language_models\chat_models.py", line 2099, in generate_prompt
+    return self.generate(prompt_messages, stop=stop, callbacks=callbacks, **kwargs)
+           ~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\AgenticAI\HR Policy Assistant\.venv\Lib\site-packages\langchain_core\language_models\chat_models.py", line 1839, in generate
+    self._generate_with_cache(
+    ~~~~~~~~~~~~~~~~~~~~~~~~~^
+        m,
+        ^^
+    ...<2 lines>...
+        **kwargs,
+        ^^^^^^^^^
+    )
+    ^
+  File "D:\AgenticAI\HR Policy Assistant\.venv\Lib\site-packages\langchain_core\language_models\chat_models.py", line 2256, in _generate_with_cache
+    result = self._generate(
+        messages, stop=stop, run_manager=run_manager, **kwargs
+    )
+  File "D:\AgenticAI\HR Policy Assistant\.venv\Lib\site-packages\langchain_openai\chat_models\base.py", line 2076, in _generate
+    _handle_openai_api_error(e)
+    ~~~~~~~~~~~~~~~~~~~~~~~~^^^
+  File "D:\AgenticAI\HR Policy Assistant\.venv\Lib\site-packages\langchain_openai\chat_models\base.py", line 760, in _handle_openai_api_error
+    raise OpenAIAuthenticationError(
+        message=e.message, response=e.response, body=e.body
+    ) from e
+langchain_openai.chat_models.base.OpenAIAuthenticationError: Error code: 401 - Portkey Error: Invalid API Key. Error Code: 03
+2026-12-16 19:39:07,291 | INFO | hr_assistant.pipeline | User question: How many days of unused annual leave can be carried forward?
+2026-12-16 19:39:07,374 | INFO | httpx | HTTP Request: POST https://api.groq.com/openai/v1/chat/completions "HTTP/1.1 429 Too Many Requests"
+2026-12-16 19:39:07,377 | INFO | groq._base_client | Retrying request to /openai/v1/chat/completions in 20.000000 seconds
+2026-12-16 19:39:27,629 | INFO | httpx | HTTP Request: POST https://api.groq.com/openai/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-16 19:39:28,119 | INFO | httpx | HTTP Request: POST https://api.groq.com/openai/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-16 19:39:28,125 | INFO | hr_assistant.tools | search_hr_policy called with query: How many days of unused annual leave can be carried forward?
+2026-12-16 19:39:35,736 | INFO | hr_assistant.tools | Found 3 matching chunk(s)
+2026-12-16 19:39:36,302 | INFO | httpx | HTTP Request: POST https://api.groq.com/openai/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-16 19:39:36,306 | INFO | hr_assistant.pipeline | Final answer: You can carry over **up to 5 days** of unused annual leave into the next calendar year.
+2026-12-16 19:39:36,366 | INFO | httpx | HTTP Request: POST https://api.groq.com/openai/v1/chat/completions "HTTP/1.1 429 Too Many Requests"
+2026-12-16 19:39:36,367 | INFO | groq._base_client | Retrying request to /openai/v1/chat/completions in 20.000000 seconds
+2026-12-16 19:39:58,025 | INFO | httpx | HTTP Request: POST https://api.groq.com/openai/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-16 19:40:02,700 | INFO | httpx2 | HTTP Request: POST https://api.portkey.ai/v1/chat/completions "HTTP/1.1 401 Unauthorized"
+2026-12-16 19:40:02,738 | ERROR | langsmith.evaluation._runner | Error running evaluator <DynamicRunEvaluator _wrapped_evaluator> on run 01a27f2f-78db-7e64-89cb-d209241d5f7f: OpenAIAuthenticationError('Error code: 401 - Portkey Error: Invalid API Key. Error Code: 03')
+Traceback (most recent call last):
+  File "D:\AgenticAI\HR Policy Assistant\.venv\Lib\site-packages\langchain_openai\chat_models\base.py", line 2034, in _generate
+    self.root_client.chat.completions.with_raw_response.parse(**payload)
+    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^
+  File "D:\AgenticAI\HR Policy Assistant\.venv\Lib\site-packages\openai\_legacy_response.py", line 368, in wrapped
+    return cast(LegacyAPIResponse[R], func(*args, **kwargs))
+                                      ~~~~^^^^^^^^^^^^^^^^^
+  File "D:\AgenticAI\HR Policy Assistant\.venv\Lib\site-packages\openai\resources\chat\completions\completions.py", line 176, in parse
+    return parse(
+        self,
+    ...<39 lines>...
+        timeout=timeout,
+    )
+  File "D:\AgenticAI\HR Policy Assistant\.venv\Lib\site-packages\openai\lib\_chat_completion_resources.py", line 101, in parse
+    return resource._post(
+           ~~~~~~~~~~~~~~^
+        "/chat/completions",
+        ^^^^^^^^^^^^^^^^^^^^
+    ...<53 lines>...
+        stream=False,
+        ^^^^^^^^^^^^^
+    )
+    ^
+  File "D:\AgenticAI\HR Policy Assistant\.venv\Lib\site-packages\openai\_base_client.py", line 1640, in post
+    return cast(ResponseT, self.request(cast_to, opts, stream=stream, stream_cls=stream_cls))
+                           ~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\AgenticAI\HR Policy Assistant\.venv\Lib\site-packages\openai\_base_client.py", line 1251, in request
+    result, response = self._request_with_retries(
+                       ~~~~~~~~~~~~~~~~~~~~~~~~~~^
+        cast_to, options, stream=stream, stream_cls=stream_cls, observation=observation
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+  File "D:\AgenticAI\HR Policy Assistant\.venv\Lib\site-packages\openai\_base_client.py", line 1399, in _request_with_retries
+    raise self._make_status_error_from_response(err.response) from None
+openai.AuthenticationError: Error code: 401 - Portkey Error: Invalid API Key. Error Code: 03
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "D:\AgenticAI\HR Policy Assistant\.venv\Lib\site-packages\langsmith\evaluation\_runner.py", line 1704, in _run_evaluators
+    evaluator_response = evaluator.evaluate_run(  # type: ignore[call-arg]
+        run=run,
+        example=example,
+        evaluator_run_id=evaluator_run_id,
+    )
+  File "D:\AgenticAI\HR Policy Assistant\.venv\Lib\site-packages\langsmith\evaluation\evaluator.py", line 353, in evaluate_run
+    result = self.func(
+        run,
+        example,
+        langsmith_extra={"run_id": evaluator_run_id, "metadata": metadata},
+    )
+  File "D:\AgenticAI\HR Policy Assistant\.venv\Lib\site-packages\langsmith\run_helpers.py", line 808, in wrapper
+    function_result = run_container["context"].run(func, *args, **kwargs)
+  File "D:\AgenticAI\HR Policy Assistant\.venv\Lib\site-packages\langsmith\evaluation\evaluator.py", line 735, in wrapper
+    return func(*args, **kwargs)
+  File "D:\AgenticAI\HR Policy Assistant\.venv\Lib\site-packages\openevals\llm.py", line 652, in _wrapped_evaluator
+    res = _run_evaluator_untyped(
+        run_name=run_name,
+    ...<7 lines>...
+        **kwargs,
+    )
+  File "D:\AgenticAI\HR Policy Assistant\.venv\Lib\site-packages\openevals\utils.py", line 296, in _run_evaluator_untyped
+    results = _run_scorer(**kwargs)
+  File "D:\AgenticAI\HR Policy Assistant\.venv\Lib\site-packages\langsmith\run_helpers.py", line 808, in wrapper
+    function_result = run_container["context"].run(func, *args, **kwargs)
+  File "D:\AgenticAI\HR Policy Assistant\.venv\Lib\site-packages\openevals\utils.py", line 209, in _run_scorer
+    score = scorer(**kwargs)
+  File "D:\AgenticAI\HR Policy Assistant\.venv\Lib\site-packages\openevals\llm.py", line 295, in get_score
+    response = judge_with_structured_output.invoke(normalized_messages)  # type: ignore
+  File "D:\AgenticAI\HR Policy Assistant\.venv\Lib\site-packages\langchain_core\runnables\base.py", line 3478, in invoke
+    input_ = context.run(step.invoke, input_, config, **kwargs)
+  File "D:\AgenticAI\HR Policy Assistant\.venv\Lib\site-packages\langchain_core\runnables\base.py", line 6006, in invoke
+    return self.bound.invoke(
+           ~~~~~~~~~~~~~~~~~^
+        input,
+        ^^^^^^
+        self._merge_configs(config),
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+        **{**self.kwargs, **kwargs},
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+  File "D:\AgenticAI\HR Policy Assistant\.venv\Lib\site-packages\langchain_core\language_models\chat_models.py", line 581, in invoke
+    self.generate_prompt(
+    ~~~~~~~~~~~~~~~~~~~~^
+        [self._convert_input(input)],
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    ...<6 lines>...
+        **kwargs,
+        ^^^^^^^^^
+    ).generations[0][0],
+    ^
+  File "D:\AgenticAI\HR Policy Assistant\.venv\Lib\site-packages\langchain_core\language_models\chat_models.py", line 2099, in generate_prompt
+    return self.generate(prompt_messages, stop=stop, callbacks=callbacks, **kwargs)
+           ~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\AgenticAI\HR Policy Assistant\.venv\Lib\site-packages\langchain_core\language_models\chat_models.py", line 1839, in generate
+    self._generate_with_cache(
+    ~~~~~~~~~~~~~~~~~~~~~~~~~^
+        m,
+        ^^
+    ...<2 lines>...
+        **kwargs,
+        ^^^^^^^^^
+    )
+    ^
+  File "D:\AgenticAI\HR Policy Assistant\.venv\Lib\site-packages\langchain_core\language_models\chat_models.py", line 2256, in _generate_with_cache
+    result = self._generate(
+        messages, stop=stop, run_manager=run_manager, **kwargs
+    )
+  File "D:\AgenticAI\HR Policy Assistant\.venv\Lib\site-packages\langchain_openai\chat_models\base.py", line 2076, in _generate
+    _handle_openai_api_error(e)
+    ~~~~~~~~~~~~~~~~~~~~~~~~^^^
+  File "D:\AgenticAI\HR Policy Assistant\.venv\Lib\site-packages\langchain_openai\chat_models\base.py", line 760, in _handle_openai_api_error
+    raise OpenAIAuthenticationError(
+        message=e.message, response=e.response, body=e.body
+    ) from e
+langchain_openai.chat_models.base.OpenAIAuthenticationError: Error code: 401 - Portkey Error: Invalid API Key. Error Code: 03
+2026-12-16 19:40:03,056 | INFO | httpx2 | HTTP Request: POST https://api.portkey.ai/v1/chat/completions "HTTP/1.1 401 Unauthorized"
+2026-12-16 19:40:03,096 | ERROR | langsmith.evaluation._runner | Error running evaluator <DynamicRunEvaluator groundedness_evaluator> on run 01a27f2f-78db-7e64-89cb-d209241d5f7f: OpenAIAuthenticationError('Error code: 401 - Portkey Error: Invalid API Key. Error Code: 03')
+Traceback (most recent call last):
+  File "D:\AgenticAI\HR Policy Assistant\.venv\Lib\site-packages\langchain_openai\chat_models\base.py", line 2034, in _generate
+    self.root_client.chat.completions.with_raw_response.parse(**payload)
+    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^
+  File "D:\AgenticAI\HR Policy Assistant\.venv\Lib\site-packages\openai\_legacy_response.py", line 368, in wrapped
+    return cast(LegacyAPIResponse[R], func(*args, **kwargs))
+                                      ~~~~^^^^^^^^^^^^^^^^^
+  File "D:\AgenticAI\HR Policy Assistant\.venv\Lib\site-packages\openai\resources\chat\completions\completions.py", line 176, in parse
+    return parse(
+        self,
+    ...<39 lines>...
+        timeout=timeout,
+    )
+  File "D:\AgenticAI\HR Policy Assistant\.venv\Lib\site-packages\openai\lib\_chat_completion_resources.py", line 101, in parse
+    return resource._post(
+           ~~~~~~~~~~~~~~^
+        "/chat/completions",
+        ^^^^^^^^^^^^^^^^^^^^
+    ...<53 lines>...
+        stream=False,
+        ^^^^^^^^^^^^^
+    )
+    ^
+  File "D:\AgenticAI\HR Policy Assistant\.venv\Lib\site-packages\openai\_base_client.py", line 1640, in post
+    return cast(ResponseT, self.request(cast_to, opts, stream=stream, stream_cls=stream_cls))
+                           ~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\AgenticAI\HR Policy Assistant\.venv\Lib\site-packages\openai\_base_client.py", line 1251, in request
+    result, response = self._request_with_retries(
+                       ~~~~~~~~~~~~~~~~~~~~~~~~~~^
+        cast_to, options, stream=stream, stream_cls=stream_cls, observation=observation
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+  File "D:\AgenticAI\HR Policy Assistant\.venv\Lib\site-packages\openai\_base_client.py", line 1399, in _request_with_retries
+    raise self._make_status_error_from_response(err.response) from None
+openai.AuthenticationError: Error code: 401 - Portkey Error: Invalid API Key. Error Code: 03
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "D:\AgenticAI\HR Policy Assistant\.venv\Lib\site-packages\langsmith\evaluation\_runner.py", line 1704, in _run_evaluators
+    evaluator_response = evaluator.evaluate_run(  # type: ignore[call-arg]
+        run=run,
+        example=example,
+        evaluator_run_id=evaluator_run_id,
+    )
+  File "D:\AgenticAI\HR Policy Assistant\.venv\Lib\site-packages\langsmith\evaluation\evaluator.py", line 353, in evaluate_run
+    result = self.func(
+        run,
+        example,
+        langsmith_extra={"run_id": evaluator_run_id, "metadata": metadata},
+    )
+  File "D:\AgenticAI\HR Policy Assistant\.venv\Lib\site-packages\langsmith\run_helpers.py", line 808, in wrapper
+    function_result = run_container["context"].run(func, *args, **kwargs)
+  File "D:\AgenticAI\HR Policy Assistant\.venv\Lib\site-packages\langsmith\evaluation\evaluator.py", line 735, in wrapper
+    return func(*args, **kwargs)
+  File "D:\AgenticAI\HR Policy Assistant\hr_assistant\evaluation.py", line 139, in groundedness_evaluator
+    return groundedness_judge(outputs={"answer": outputs["answer"]}, context=outputs["context"])
+  File "D:\AgenticAI\HR Policy Assistant\.venv\Lib\site-packages\openevals\llm.py", line 652, in _wrapped_evaluator
+    res = _run_evaluator_untyped(
+        run_name=run_name,
+    ...<7 lines>...
+        **kwargs,
+    )
+  File "D:\AgenticAI\HR Policy Assistant\.venv\Lib\site-packages\openevals\utils.py", line 296, in _run_evaluator_untyped
+    results = _run_scorer(**kwargs)
+  File "D:\AgenticAI\HR Policy Assistant\.venv\Lib\site-packages\langsmith\run_helpers.py", line 808, in wrapper
+    function_result = run_container["context"].run(func, *args, **kwargs)
+  File "D:\AgenticAI\HR Policy Assistant\.venv\Lib\site-packages\openevals\utils.py", line 209, in _run_scorer
+    score = scorer(**kwargs)
+  File "D:\AgenticAI\HR Policy Assistant\.venv\Lib\site-packages\openevals\llm.py", line 295, in get_score
+    response = judge_with_structured_output.invoke(normalized_messages)  # type: ignore
+  File "D:\AgenticAI\HR Policy Assistant\.venv\Lib\site-packages\langchain_core\runnables\base.py", line 3478, in invoke
+    input_ = context.run(step.invoke, input_, config, **kwargs)
+  File "D:\AgenticAI\HR Policy Assistant\.venv\Lib\site-packages\langchain_core\runnables\base.py", line 6006, in invoke
+    return self.bound.invoke(
+           ~~~~~~~~~~~~~~~~~^
+        input,
+        ^^^^^^
+        self._merge_configs(config),
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+        **{**self.kwargs, **kwargs},
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+  File "D:\AgenticAI\HR Policy Assistant\.venv\Lib\site-packages\langchain_core\language_models\chat_models.py", line 581, in invoke
+    self.generate_prompt(
+    ~~~~~~~~~~~~~~~~~~~~^
+        [self._convert_input(input)],
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    ...<6 lines>...
+        **kwargs,
+        ^^^^^^^^^
+    ).generations[0][0],
+    ^
+  File "D:\AgenticAI\HR Policy Assistant\.venv\Lib\site-packages\langchain_core\language_models\chat_models.py", line 2099, in generate_prompt
+    return self.generate(prompt_messages, stop=stop, callbacks=callbacks, **kwargs)
+           ~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\AgenticAI\HR Policy Assistant\.venv\Lib\site-packages\langchain_core\language_models\chat_models.py", line 1839, in generate
+    self._generate_with_cache(
+    ~~~~~~~~~~~~~~~~~~~~~~~~~^
+        m,
+        ^^
+    ...<2 lines>...
+        **kwargs,
+        ^^^^^^^^^
+    )
+    ^
+  File "D:\AgenticAI\HR Policy Assistant\.venv\Lib\site-packages\langchain_core\language_models\chat_models.py", line 2256, in _generate_with_cache
+    result = self._generate(
+        messages, stop=stop, run_manager=run_manager, **kwargs
+    )
+  File "D:\AgenticAI\HR Policy Assistant\.venv\Lib\site-packages\langchain_openai\chat_models\base.py", line 2076, in _generate
+    _handle_openai_api_error(e)
+    ~~~~~~~~~~~~~~~~~~~~~~~~^^^
+  File "D:\AgenticAI\HR Policy Assistant\.venv\Lib\site-packages\langchain_openai\chat_models\base.py", line 760, in _handle_openai_api_error
+    raise OpenAIAuthenticationError(
+        message=e.message, response=e.response, body=e.body
+    ) from e
+langchain_openai.chat_models.base.OpenAIAuthenticationError: Error code: 401 - Portkey Error: Invalid API Key. Error Code: 03
+2026-12-16 19:40:03,111 | INFO | hr_assistant.pipeline | User question: How long is the probation period?
+2026-12-16 19:40:03,183 | INFO | httpx | HTTP Request: POST https://api.groq.com/openai/v1/chat/completions "HTTP/1.1 429 Too Many Requests"
+2026-12-16 19:40:03,184 | INFO | groq._base_client | Retrying request to /openai/v1/chat/completions in 20.000000 seconds
+2026-12-16 19:40:23,525 | INFO | httpx | HTTP Request: POST https://api.groq.com/openai/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-16 19:40:24,378 | INFO | httpx | HTTP Request: POST https://api.groq.com/openai/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-16 19:40:24,384 | INFO | hr_assistant.tools | search_hr_policy called with query: probation period
+2026-12-16 19:40:32,213 | INFO | hr_assistant.tools | Found 3 matching chunk(s)
+2026-12-16 19:40:32,523 | INFO | httpx | HTTP Request: POST https://api.groq.com/openai/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-16 19:40:32,527 | INFO | hr_assistant.pipeline | Final answer: The probation period for new employees is **3 months** from the date of joining.
+2026-12-16 19:40:32,607 | INFO | httpx | HTTP Request: POST https://api.groq.com/openai/v1/chat/completions "HTTP/1.1 429 Too Many Requests"
+2026-12-16 19:40:32,607 | INFO | groq._base_client | Retrying request to /openai/v1/chat/completions in 20.000000 seconds
+2026-12-16 19:40:52,852 | INFO | httpx | HTTP Request: POST https://api.groq.com/openai/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-16 19:40:57,557 | INFO | httpx2 | HTTP Request: POST https://api.portkey.ai/v1/chat/completions "HTTP/1.1 401 Unauthorized"
+2026-12-16 19:40:57,595 | ERROR | langsmith.evaluation._runner | Error running evaluator <DynamicRunEvaluator _wrapped_evaluator> on run 01a27f30-52e6-720d-b18e-97b51c32e71d: OpenAIAuthenticationError('Error code: 401 - Portkey Error: Invalid API Key. Error Code: 03')
+Traceback (most recent call last):
+  File "D:\AgenticAI\HR Policy Assistant\.venv\Lib\site-packages\langchain_openai\chat_models\base.py", line 2034, in _generate
+    self.root_client.chat.completions.with_raw_response.parse(**payload)
+    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^
+  File "D:\AgenticAI\HR Policy Assistant\.venv\Lib\site-packages\openai\_legacy_response.py", line 368, in wrapped
+    return cast(LegacyAPIResponse[R], func(*args, **kwargs))
+                                      ~~~~^^^^^^^^^^^^^^^^^
+  File "D:\AgenticAI\HR Policy Assistant\.venv\Lib\site-packages\openai\resources\chat\completions\completions.py", line 176, in parse
+    return parse(
+        self,
+    ...<39 lines>...
+        timeout=timeout,
+    )
+  File "D:\AgenticAI\HR Policy Assistant\.venv\Lib\site-packages\openai\lib\_chat_completion_resources.py", line 101, in parse
+    return resource._post(
+           ~~~~~~~~~~~~~~^
+        "/chat/completions",
+        ^^^^^^^^^^^^^^^^^^^^
+    ...<53 lines>...
+        stream=False,
+        ^^^^^^^^^^^^^
+    )
+    ^
+  File "D:\AgenticAI\HR Policy Assistant\.venv\Lib\site-packages\openai\_base_client.py", line 1640, in post
+    return cast(ResponseT, self.request(cast_to, opts, stream=stream, stream_cls=stream_cls))
+                           ~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\AgenticAI\HR Policy Assistant\.venv\Lib\site-packages\openai\_base_client.py", line 1251, in request
+    result, response = self._request_with_retries(
+                       ~~~~~~~~~~~~~~~~~~~~~~~~~~^
+        cast_to, options, stream=stream, stream_cls=stream_cls, observation=observation
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+  File "D:\AgenticAI\HR Policy Assistant\.venv\Lib\site-packages\openai\_base_client.py", line 1399, in _request_with_retries
+    raise self._make_status_error_from_response(err.response) from None
+openai.AuthenticationError: Error code: 401 - Portkey Error: Invalid API Key. Error Code: 03
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "D:\AgenticAI\HR Policy Assistant\.venv\Lib\site-packages\langsmith\evaluation\_runner.py", line 1704, in _run_evaluators
+    evaluator_response = evaluator.evaluate_run(  # type: ignore[call-arg]
+        run=run,
+        example=example,
+        evaluator_run_id=evaluator_run_id,
+    )
+  File "D:\AgenticAI\HR Policy Assistant\.venv\Lib\site-packages\langsmith\evaluation\evaluator.py", line 353, in evaluate_run
+    result = self.func(
+        run,
+        example,
+        langsmith_extra={"run_id": evaluator_run_id, "metadata": metadata},
+    )
+  File "D:\AgenticAI\HR Policy Assistant\.venv\Lib\site-packages\langsmith\run_helpers.py", line 808, in wrapper
+    function_result = run_container["context"].run(func, *args, **kwargs)
+  File "D:\AgenticAI\HR Policy Assistant\.venv\Lib\site-packages\langsmith\evaluation\evaluator.py", line 735, in wrapper
+    return func(*args, **kwargs)
+  File "D:\AgenticAI\HR Policy Assistant\.venv\Lib\site-packages\openevals\llm.py", line 652, in _wrapped_evaluator
+    res = _run_evaluator_untyped(
+        run_name=run_name,
+    ...<7 lines>...
+        **kwargs,
+    )
+  File "D:\AgenticAI\HR Policy Assistant\.venv\Lib\site-packages\openevals\utils.py", line 296, in _run_evaluator_untyped
+    results = _run_scorer(**kwargs)
+  File "D:\AgenticAI\HR Policy Assistant\.venv\Lib\site-packages\langsmith\run_helpers.py", line 808, in wrapper
+    function_result = run_container["context"].run(func, *args, **kwargs)
+  File "D:\AgenticAI\HR Policy Assistant\.venv\Lib\site-packages\openevals\utils.py", line 209, in _run_scorer
+    score = scorer(**kwargs)
+  File "D:\AgenticAI\HR Policy Assistant\.venv\Lib\site-packages\openevals\llm.py", line 295, in get_score
+    response = judge_with_structured_output.invoke(normalized_messages)  # type: ignore
+  File "D:\AgenticAI\HR Policy Assistant\.venv\Lib\site-packages\langchain_core\runnables\base.py", line 3478, in invoke
+    input_ = context.run(step.invoke, input_, config, **kwargs)
+  File "D:\AgenticAI\HR Policy Assistant\.venv\Lib\site-packages\langchain_core\runnables\base.py", line 6006, in invoke
+    return self.bound.invoke(
+           ~~~~~~~~~~~~~~~~~^
+        input,
+        ^^^^^^
+        self._merge_configs(config),
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+        **{**self.kwargs, **kwargs},
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+  File "D:\AgenticAI\HR Policy Assistant\.venv\Lib\site-packages\langchain_core\language_models\chat_models.py", line 581, in invoke
+    self.generate_prompt(
+    ~~~~~~~~~~~~~~~~~~~~^
+        [self._convert_input(input)],
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    ...<6 lines>...
+        **kwargs,
+        ^^^^^^^^^
+    ).generations[0][0],
+    ^
+  File "D:\AgenticAI\HR Policy Assistant\.venv\Lib\site-packages\langchain_core\language_models\chat_models.py", line 2099, in generate_prompt
+    return self.generate(prompt_messages, stop=stop, callbacks=callbacks, **kwargs)
+           ~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\AgenticAI\HR Policy Assistant\.venv\Lib\site-packages\langchain_core\language_models\chat_models.py", line 1839, in generate
+    self._generate_with_cache(
+    ~~~~~~~~~~~~~~~~~~~~~~~~~^
+        m,
+        ^^
+    ...<2 lines>...
+        **kwargs,
+        ^^^^^^^^^
+    )
+    ^
+  File "D:\AgenticAI\HR Policy Assistant\.venv\Lib\site-packages\langchain_core\language_models\chat_models.py", line 2256, in _generate_with_cache
+    result = self._generate(
+        messages, stop=stop, run_manager=run_manager, **kwargs
+    )
+  File "D:\AgenticAI\HR Policy Assistant\.venv\Lib\site-packages\langchain_openai\chat_models\base.py", line 2076, in _generate
+    _handle_openai_api_error(e)
+    ~~~~~~~~~~~~~~~~~~~~~~~~^^^
+  File "D:\AgenticAI\HR Policy Assistant\.venv\Lib\site-packages\langchain_openai\chat_models\base.py", line 760, in _handle_openai_api_error
+    raise OpenAIAuthenticationError(
+        message=e.message, response=e.response, body=e.body
+    ) from e
+langchain_openai.chat_models.base.OpenAIAuthenticationError: Error code: 401 - Portkey Error: Invalid API Key. Error Code: 03
+2026-12-16 19:40:57,915 | INFO | httpx2 | HTTP Request: POST https://api.portkey.ai/v1/chat/completions "HTTP/1.1 401 Unauthorized"
+2026-12-16 19:40:57,951 | ERROR | langsmith.evaluation._runner | Error running evaluator <DynamicRunEvaluator groundedness_evaluator> on run 01a27f30-52e6-720d-b18e-97b51c32e71d: OpenAIAuthenticationError('Error code: 401 - Portkey Error: Invalid API Key. Error Code: 03')
+Traceback (most recent call last):
+  File "D:\AgenticAI\HR Policy Assistant\.venv\Lib\site-packages\langchain_openai\chat_models\base.py", line 2034, in _generate
+    self.root_client.chat.completions.with_raw_response.parse(**payload)
+    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^
+  File "D:\AgenticAI\HR Policy Assistant\.venv\Lib\site-packages\openai\_legacy_response.py", line 368, in wrapped
+    return cast(LegacyAPIResponse[R], func(*args, **kwargs))
+                                      ~~~~^^^^^^^^^^^^^^^^^
+  File "D:\AgenticAI\HR Policy Assistant\.venv\Lib\site-packages\openai\resources\chat\completions\completions.py", line 176, in parse
+    return parse(
+        self,
+    ...<39 lines>...
+        timeout=timeout,
+    )
+  File "D:\AgenticAI\HR Policy Assistant\.venv\Lib\site-packages\openai\lib\_chat_completion_resources.py", line 101, in parse
+    return resource._post(
+           ~~~~~~~~~~~~~~^
+        "/chat/completions",
+        ^^^^^^^^^^^^^^^^^^^^
+    ...<53 lines>...
+        stream=False,
+        ^^^^^^^^^^^^^
+    )
+    ^
+  File "D:\AgenticAI\HR Policy Assistant\.venv\Lib\site-packages\openai\_base_client.py", line 1640, in post
+    return cast(ResponseT, self.request(cast_to, opts, stream=stream, stream_cls=stream_cls))
+                           ~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\AgenticAI\HR Policy Assistant\.venv\Lib\site-packages\openai\_base_client.py", line 1251, in request
+    result, response = self._request_with_retries(
+                       ~~~~~~~~~~~~~~~~~~~~~~~~~~^
+        cast_to, options, stream=stream, stream_cls=stream_cls, observation=observation
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+  File "D:\AgenticAI\HR Policy Assistant\.venv\Lib\site-packages\openai\_base_client.py", line 1399, in _request_with_retries
+    raise self._make_status_error_from_response(err.response) from None
+openai.AuthenticationError: Error code: 401 - Portkey Error: Invalid API Key. Error Code: 03
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "D:\AgenticAI\HR Policy Assistant\.venv\Lib\site-packages\langsmith\evaluation\_runner.py", line 1704, in _run_evaluators
+    evaluator_response = evaluator.evaluate_run(  # type: ignore[call-arg]
+        run=run,
+        example=example,
+        evaluator_run_id=evaluator_run_id,
+    )
+  File "D:\AgenticAI\HR Policy Assistant\.venv\Lib\site-packages\langsmith\evaluation\evaluator.py", line 353, in evaluate_run
+    result = self.func(
+        run,
+        example,
+        langsmith_extra={"run_id": evaluator_run_id, "metadata": metadata},
+    )
+  File "D:\AgenticAI\HR Policy Assistant\.venv\Lib\site-packages\langsmith\run_helpers.py", line 808, in wrapper
+    function_result = run_container["context"].run(func, *args, **kwargs)
+  File "D:\AgenticAI\HR Policy Assistant\.venv\Lib\site-packages\langsmith\evaluation\evaluator.py", line 735, in wrapper
+    return func(*args, **kwargs)
+  File "D:\AgenticAI\HR Policy Assistant\hr_assistant\evaluation.py", line 139, in groundedness_evaluator
+    return groundedness_judge(outputs={"answer": outputs["answer"]}, context=outputs["context"])
+  File "D:\AgenticAI\HR Policy Assistant\.venv\Lib\site-packages\openevals\llm.py", line 652, in _wrapped_evaluator
+    res = _run_evaluator_untyped(
+        run_name=run_name,
+    ...<7 lines>...
+        **kwargs,
+    )
+  File "D:\AgenticAI\HR Policy Assistant\.venv\Lib\site-packages\openevals\utils.py", line 296, in _run_evaluator_untyped
+    results = _run_scorer(**kwargs)
+  File "D:\AgenticAI\HR Policy Assistant\.venv\Lib\site-packages\langsmith\run_helpers.py", line 808, in wrapper
+    function_result = run_container["context"].run(func, *args, **kwargs)
+  File "D:\AgenticAI\HR Policy Assistant\.venv\Lib\site-packages\openevals\utils.py", line 209, in _run_scorer
+    score = scorer(**kwargs)
+  File "D:\AgenticAI\HR Policy Assistant\.venv\Lib\site-packages\openevals\llm.py", line 295, in get_score
+    response = judge_with_structured_output.invoke(normalized_messages)  # type: ignore
+  File "D:\AgenticAI\HR Policy Assistant\.venv\Lib\site-packages\langchain_core\runnables\base.py", line 3478, in invoke
+    input_ = context.run(step.invoke, input_, config, **kwargs)
+  File "D:\AgenticAI\HR Policy Assistant\.venv\Lib\site-packages\langchain_core\runnables\base.py", line 6006, in invoke
+    return self.bound.invoke(
+           ~~~~~~~~~~~~~~~~~^
+        input,
+        ^^^^^^
+        self._merge_configs(config),
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+        **{**self.kwargs, **kwargs},
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+  File "D:\AgenticAI\HR Policy Assistant\.venv\Lib\site-packages\langchain_core\language_models\chat_models.py", line 581, in invoke
+    self.generate_prompt(
+    ~~~~~~~~~~~~~~~~~~~~^
+        [self._convert_input(input)],
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    ...<6 lines>...
+        **kwargs,
+        ^^^^^^^^^
+    ).generations[0][0],
+    ^
+  File "D:\AgenticAI\HR Policy Assistant\.venv\Lib\site-packages\langchain_core\language_models\chat_models.py", line 2099, in generate_prompt
+    return self.generate(prompt_messages, stop=stop, callbacks=callbacks, **kwargs)
+           ~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\AgenticAI\HR Policy Assistant\.venv\Lib\site-packages\langchain_core\language_models\chat_models.py", line 1839, in generate
+    self._generate_with_cache(
+    ~~~~~~~~~~~~~~~~~~~~~~~~~^
+        m,
+        ^^
+    ...<2 lines>...
+        **kwargs,
+        ^^^^^^^^^
+    )
+    ^
+  File "D:\AgenticAI\HR Policy Assistant\.venv\Lib\site-packages\langchain_core\language_models\chat_models.py", line 2256, in _generate_with_cache
+    result = self._generate(
+        messages, stop=stop, run_manager=run_manager, **kwargs
+    )
+  File "D:\AgenticAI\HR Policy Assistant\.venv\Lib\site-packages\langchain_openai\chat_models\base.py", line 2076, in _generate
+    _handle_openai_api_error(e)
+    ~~~~~~~~~~~~~~~~~~~~~~~~^^^
+  File "D:\AgenticAI\HR Policy Assistant\.venv\Lib\site-packages\langchain_openai\chat_models\base.py", line 760, in _handle_openai_api_error
+    raise OpenAIAuthenticationError(
+        message=e.message, response=e.response, body=e.body
+    ) from e
+langchain_openai.chat_models.base.OpenAIAuthenticationError: Error code: 401 - Portkey Error: Invalid API Key. Error Code: 03
+2026-12-16 19:40:57,964 | INFO | hr_assistant.pipeline | User question: How many days of paid annual leave do I get per year?
+2026-12-16 19:40:58,032 | INFO | httpx | HTTP Request: POST https://api.groq.com/openai/v1/chat/completions "HTTP/1.1 429 Too Many Requests"
+2026-12-16 19:40:58,034 | INFO | groq._base_client | Retrying request to /openai/v1/chat/completions in 20.000000 seconds
+2026-12-16 19:41:18,408 | INFO | httpx | HTTP Request: POST https://api.groq.com/openai/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-16 19:41:19,011 | INFO | httpx | HTTP Request: POST https://api.groq.com/openai/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-16 19:41:19,018 | INFO | hr_assistant.tools | search_hr_policy called with query: How many days of paid annual leave do I get per year?
+2026-12-16 19:41:28,147 | INFO | hr_assistant.tools | Found 3 matching chunk(s)
+2026-12-16 19:41:28,674 | INFO | httpx | HTTP Request: POST https://api.groq.com/openai/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-16 19:41:28,678 | INFO | hr_assistant.pipeline | Final answer: You’re entitled to **20 days of paid annual leave per calendar year**.
+2026-12-16 19:41:28,752 | INFO | httpx | HTTP Request: POST https://api.groq.com/openai/v1/chat/completions "HTTP/1.1 429 Too Many Requests"
+2026-12-16 19:41:28,753 | INFO | groq._base_client | Retrying request to /openai/v1/chat/completions in 20.000000 seconds
+2026-12-16 20:30:42,420 | INFO | httpx | HTTP Request: POST https://api.groq.com/openai/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-16 20:31:11,124 | ERROR | langsmith.evaluation._runner | Error running target function: HTTPSConnectionPool(host='api.jina.ai', port=443): Read timed out. (read timeout=None)
+Traceback (most recent call last):
+  File "D:\AgenticAI\HR Policy Assistant\.venv\Lib\site-packages\urllib3\connectionpool.py", line 540, in _make_request
+    response = conn.getresponse()
+  File "D:\AgenticAI\HR Policy Assistant\.venv\Lib\site-packages\urllib3\connection.py", line 664, in getresponse
+    httplib_response = super().getresponse()
+  File "C:\Users\Shivam\AppData\Local\Programs\Python\Python313\Lib\http\client.py", line 1459, in getresponse
+    response.begin()
+    ~~~~~~~~~~~~~~^^
+  File "C:\Users\Shivam\AppData\Local\Programs\Python\Python313\Lib\http\client.py", line 336, in begin
+    version, status, reason = self._read_status()
+                              ~~~~~~~~~~~~~~~~~^^
+  File "C:\Users\Shivam\AppData\Local\Programs\Python\Python313\Lib\http\client.py", line 297, in _read_status
+    line = str(self.fp.readline(_MAXLINE + 1), "iso-8859-1")
+               ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^
+  File "C:\Users\Shivam\AppData\Local\Programs\Python\Python313\Lib\socket.py", line 723, in readinto
+    return self._sock.recv_into(b)
+           ~~~~~~~~~~~~~~~~~~~~^^^
+  File "C:\Users\Shivam\AppData\Local\Programs\Python\Python313\Lib\ssl.py", line 1304, in recv_into
+    return self.read(nbytes, buffer)
+           ~~~~~~~~~^^^^^^^^^^^^^^^^
+  File "C:\Users\Shivam\AppData\Local\Programs\Python\Python313\Lib\ssl.py", line 1138, in read
+    return self._sslobj.read(len, buffer)
+           ~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^
+TimeoutError: [WinError 10060] A connection attempt failed because the connected party did not properly respond after a period of time, or established connection failed because connected host has failed to respond
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "D:\AgenticAI\HR Policy Assistant\.venv\Lib\site-packages\requests\adapters.py", line 696, in send
+    resp = conn.urlopen(
+        method=request.method,
+    ...<9 lines>...
+        chunked=chunked,
+    )
+  File "D:\AgenticAI\HR Policy Assistant\.venv\Lib\site-packages\urllib3\connectionpool.py", line 837, in urlopen
+    retries = retries.increment(
+        method, url, error=new_e, _pool=self, _stacktrace=sys.exc_info()[2]
+    )
+  File "D:\AgenticAI\HR Policy Assistant\.venv\Lib\site-packages\urllib3\util\retry.py", line 519, in increment
+    raise reraise(type(error), error, _stacktrace)
+          ~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\AgenticAI\HR Policy Assistant\.venv\Lib\site-packages\urllib3\util\util.py", line 39, in reraise
+    raise value
+  File "D:\AgenticAI\HR Policy Assistant\.venv\Lib\site-packages\urllib3\connectionpool.py", line 783, in urlopen
+    response = self._make_request(
+        conn,
+    ...<10 lines>...
+        **response_kw,
+    )
+  File "D:\AgenticAI\HR Policy Assistant\.venv\Lib\site-packages\urllib3\connectionpool.py", line 542, in _make_request
+    self._raise_timeout(err=e, url=url, timeout_value=read_timeout)
+    ~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\AgenticAI\HR Policy Assistant\.venv\Lib\site-packages\urllib3\connectionpool.py", line 373, in _raise_timeout
+    raise ReadTimeoutError(
+        self, url, f"Read timed out. (read timeout={timeout_value})"
+    ) from err
+urllib3.exceptions.ReadTimeoutError: HTTPSConnectionPool(host='api.jina.ai', port=443): Read timed out. (read timeout=None)
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "D:\AgenticAI\HR Policy Assistant\.venv\Lib\site-packages\langsmith\evaluation\_runner.py", line 2050, in _forward
+    fn(*args, langsmith_extra=langsmith_extra)
+    ~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\AgenticAI\HR Policy Assistant\.venv\Lib\site-packages\langsmith\run_helpers.py", line 808, in wrapper
+    function_result = run_container["context"].run(func, *args, **kwargs)
+  File "D:\AgenticAI\HR Policy Assistant\hr_assistant\evaluation.py", line 120, in target
+    chunks = retriever.invoke(inputs["question"])
+  File "D:\AgenticAI\HR Policy Assistant\.venv\Lib\site-packages\langchain_core\retrievers.py", line 222, in invoke
+    result = self._get_relevant_documents(
+        input, run_manager=run_manager, **kwargs_
+    )
+  File "D:\AgenticAI\HR Policy Assistant\.venv\Lib\site-packages\langchain_core\vectorstores\base.py", line 1046, in _get_relevant_documents
+    docs = self.vectorstore.similarity_search(query, **kwargs_)
+  File "D:\AgenticAI\HR Policy Assistant\.venv\Lib\site-packages\langchain_pinecone\vectorstores.py", line 676, in similarity_search
+    docs_and_scores = self.similarity_search_with_score(
+        query, k=k, filter=filter, namespace=namespace, **kwargs
+    )
+  File "D:\AgenticAI\HR Policy Assistant\.venv\Lib\site-packages\langchain_pinecone\vectorstores.py", line 543, in similarity_search_with_score
+    self._embedding.embed_query(query),
+    ~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^
+  File "D:\AgenticAI\HR Policy Assistant\.venv\Lib\site-packages\langchain_community\embeddings\jina.py", line 109, in embed_query
+    return self._embed([text])[0]
+           ~~~~~~~~~~~^^^^^^^^
+  File "D:\AgenticAI\HR Policy Assistant\.venv\Lib\site-packages\langchain_community\embeddings\jina.py", line 79, in _embed
+    resp = self.session.post(
+           ~~~~~~~~~~~~~~~~~^
+        JINA_API_URL, json={"input": input, "model": self.model_name}
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    ).json()
+    ^
+  File "D:\AgenticAI\HR Policy Assistant\.venv\Lib\site-packages\requests\sessions.py", line 712, in post
+    return self.request("POST", url, data=data, json=json, **kwargs)
+           ~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\AgenticAI\HR Policy Assistant\.venv\Lib\site-packages\requests\sessions.py", line 651, in request
+    resp = self.send(prep, **send_kwargs)
+  File "D:\AgenticAI\HR Policy Assistant\.venv\Lib\site-packages\requests\sessions.py", line 784, in send
+    r = adapter.send(request, **kwargs)
+  File "D:\AgenticAI\HR Policy Assistant\.venv\Lib\site-packages\requests\adapters.py", line 742, in send
+    raise ReadTimeout(e, request=request)
+requests.exceptions.ReadTimeout: HTTPSConnectionPool(host='api.jina.ai', port=443): Read timed out. (read timeout=None)
+2026-12-16 20:31:11,704 | INFO | httpx2 | HTTP Request: POST https://api.portkey.ai/v1/chat/completions "HTTP/1.1 401 Unauthorized"
+2026-12-16 20:31:11,747 | ERROR | langsmith.evaluation._runner | Error running evaluator <DynamicRunEvaluator _wrapped_evaluator> on run 01a27f31-292b-775f-b4f3-7dac76888a65: OpenAIAuthenticationError('Error code: 401 - Portkey Error: Invalid API Key. Error Code: 03')
+Traceback (most recent call last):
+  File "D:\AgenticAI\HR Policy Assistant\.venv\Lib\site-packages\langchain_openai\chat_models\base.py", line 2034, in _generate
+    self.root_client.chat.completions.with_raw_response.parse(**payload)
+    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^
+  File "D:\AgenticAI\HR Policy Assistant\.venv\Lib\site-packages\openai\_legacy_response.py", line 368, in wrapped
+    return cast(LegacyAPIResponse[R], func(*args, **kwargs))
+                                      ~~~~^^^^^^^^^^^^^^^^^
+  File "D:\AgenticAI\HR Policy Assistant\.venv\Lib\site-packages\openai\resources\chat\completions\completions.py", line 176, in parse
+    return parse(
+        self,
+    ...<39 lines>...
+        timeout=timeout,
+    )
+  File "D:\AgenticAI\HR Policy Assistant\.venv\Lib\site-packages\openai\lib\_chat_completion_resources.py", line 101, in parse
+    return resource._post(
+           ~~~~~~~~~~~~~~^
+        "/chat/completions",
+        ^^^^^^^^^^^^^^^^^^^^
+    ...<53 lines>...
+        stream=False,
+        ^^^^^^^^^^^^^
+    )
+    ^
+  File "D:\AgenticAI\HR Policy Assistant\.venv\Lib\site-packages\openai\_base_client.py", line 1640, in post
+    return cast(ResponseT, self.request(cast_to, opts, stream=stream, stream_cls=stream_cls))
+                           ~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\AgenticAI\HR Policy Assistant\.venv\Lib\site-packages\openai\_base_client.py", line 1251, in request
+    result, response = self._request_with_retries(
+                       ~~~~~~~~~~~~~~~~~~~~~~~~~~^
+        cast_to, options, stream=stream, stream_cls=stream_cls, observation=observation
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+  File "D:\AgenticAI\HR Policy Assistant\.venv\Lib\site-packages\openai\_base_client.py", line 1399, in _request_with_retries
+    raise self._make_status_error_from_response(err.response) from None
+openai.AuthenticationError: Error code: 401 - Portkey Error: Invalid API Key. Error Code: 03
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "D:\AgenticAI\HR Policy Assistant\.venv\Lib\site-packages\langsmith\evaluation\_runner.py", line 1704, in _run_evaluators
+    evaluator_response = evaluator.evaluate_run(  # type: ignore[call-arg]
+        run=run,
+        example=example,
+        evaluator_run_id=evaluator_run_id,
+    )
+  File "D:\AgenticAI\HR Policy Assistant\.venv\Lib\site-packages\langsmith\evaluation\evaluator.py", line 353, in evaluate_run
+    result = self.func(
+        run,
+        example,
+        langsmith_extra={"run_id": evaluator_run_id, "metadata": metadata},
+    )
+  File "D:\AgenticAI\HR Policy Assistant\.venv\Lib\site-packages\langsmith\run_helpers.py", line 808, in wrapper
+    function_result = run_container["context"].run(func, *args, **kwargs)
+  File "D:\AgenticAI\HR Policy Assistant\.venv\Lib\site-packages\langsmith\evaluation\evaluator.py", line 735, in wrapper
+    return func(*args, **kwargs)
+  File "D:\AgenticAI\HR Policy Assistant\.venv\Lib\site-packages\openevals\llm.py", line 652, in _wrapped_evaluator
+    res = _run_evaluator_untyped(
+        run_name=run_name,
+    ...<7 lines>...
+        **kwargs,
+    )
+  File "D:\AgenticAI\HR Policy Assistant\.venv\Lib\site-packages\openevals\utils.py", line 296, in _run_evaluator_untyped
+    results = _run_scorer(**kwargs)
+  File "D:\AgenticAI\HR Policy Assistant\.venv\Lib\site-packages\langsmith\run_helpers.py", line 808, in wrapper
+    function_result = run_container["context"].run(func, *args, **kwargs)
+  File "D:\AgenticAI\HR Policy Assistant\.venv\Lib\site-packages\openevals\utils.py", line 209, in _run_scorer
+    score = scorer(**kwargs)
+  File "D:\AgenticAI\HR Policy Assistant\.venv\Lib\site-packages\openevals\llm.py", line 295, in get_score
+    response = judge_with_structured_output.invoke(normalized_messages)  # type: ignore
+  File "D:\AgenticAI\HR Policy Assistant\.venv\Lib\site-packages\langchain_core\runnables\base.py", line 3478, in invoke
+    input_ = context.run(step.invoke, input_, config, **kwargs)
+  File "D:\AgenticAI\HR Policy Assistant\.venv\Lib\site-packages\langchain_core\runnables\base.py", line 6006, in invoke
+    return self.bound.invoke(
+           ~~~~~~~~~~~~~~~~~^
+        input,
+        ^^^^^^
+        self._merge_configs(config),
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+        **{**self.kwargs, **kwargs},
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+  File "D:\AgenticAI\HR Policy Assistant\.venv\Lib\site-packages\langchain_core\language_models\chat_models.py", line 581, in invoke
+    self.generate_prompt(
+    ~~~~~~~~~~~~~~~~~~~~^
+        [self._convert_input(input)],
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    ...<6 lines>...
+        **kwargs,
+        ^^^^^^^^^
+    ).generations[0][0],
+    ^
+  File "D:\AgenticAI\HR Policy Assistant\.venv\Lib\site-packages\langchain_core\language_models\chat_models.py", line 2099, in generate_prompt
+    return self.generate(prompt_messages, stop=stop, callbacks=callbacks, **kwargs)
+           ~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\AgenticAI\HR Policy Assistant\.venv\Lib\site-packages\langchain_core\language_models\chat_models.py", line 1839, in generate
+    self._generate_with_cache(
+    ~~~~~~~~~~~~~~~~~~~~~~~~~^
+        m,
+        ^^
+    ...<2 lines>...
+        **kwargs,
+        ^^^^^^^^^
+    )
+    ^
+  File "D:\AgenticAI\HR Policy Assistant\.venv\Lib\site-packages\langchain_core\language_models\chat_models.py", line 2256, in _generate_with_cache
+    result = self._generate(
+        messages, stop=stop, run_manager=run_manager, **kwargs
+    )
+  File "D:\AgenticAI\HR Policy Assistant\.venv\Lib\site-packages\langchain_openai\chat_models\base.py", line 2076, in _generate
+    _handle_openai_api_error(e)
+    ~~~~~~~~~~~~~~~~~~~~~~~~^^^
+  File "D:\AgenticAI\HR Policy Assistant\.venv\Lib\site-packages\langchain_openai\chat_models\base.py", line 760, in _handle_openai_api_error
+    raise OpenAIAuthenticationError(
+        message=e.message, response=e.response, body=e.body
+    ) from e
+langchain_openai.chat_models.base.OpenAIAuthenticationError: Error code: 401 - Portkey Error: Invalid API Key. Error Code: 03
+2026-12-16 20:31:11,762 | ERROR | langsmith.evaluation._runner | Error running evaluator <DynamicRunEvaluator groundedness_evaluator> on run 01a27f31-292b-775f-b4f3-7dac76888a65: KeyError('answer')
+Traceback (most recent call last):
+  File "D:\AgenticAI\HR Policy Assistant\.venv\Lib\site-packages\langsmith\evaluation\_runner.py", line 1704, in _run_evaluators
+    evaluator_response = evaluator.evaluate_run(  # type: ignore[call-arg]
+        run=run,
+        example=example,
+        evaluator_run_id=evaluator_run_id,
+    )
+  File "D:\AgenticAI\HR Policy Assistant\.venv\Lib\site-packages\langsmith\evaluation\evaluator.py", line 353, in evaluate_run
+    result = self.func(
+        run,
+        example,
+        langsmith_extra={"run_id": evaluator_run_id, "metadata": metadata},
+    )
+  File "D:\AgenticAI\HR Policy Assistant\.venv\Lib\site-packages\langsmith\run_helpers.py", line 808, in wrapper
+    function_result = run_container["context"].run(func, *args, **kwargs)
+  File "D:\AgenticAI\HR Policy Assistant\.venv\Lib\site-packages\langsmith\evaluation\evaluator.py", line 735, in wrapper
+    return func(*args, **kwargs)
+  File "D:\AgenticAI\HR Policy Assistant\hr_assistant\evaluation.py", line 139, in groundedness_evaluator
+    return groundedness_judge(outputs={"answer": outputs["answer"]}, context=outputs["context"])
+                                                 ~~~~~~~^^^^^^^^^^
+KeyError: 'answer'
+2026-12-16 20:31:11,766 | INFO | hr_assistant.pipeline | User question: What is the notice period during probation?
+2026-12-16 20:31:12,187 | INFO | httpx | HTTP Request: POST https://api.groq.com/openai/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-16 20:31:12,609 | INFO | httpx | HTTP Request: POST https://api.groq.com/openai/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-16 20:31:12,618 | INFO | hr_assistant.tools | search_hr_policy called with query: notice period during probation
+2026-12-16 20:31:12,892 | ERROR | langsmith.evaluation._runner | Error running target function: ('Connection aborted.', ConnectionResetError(10054, 'An existing connection was forcibly closed by the remote host', None, 10054, None))
+Traceback (most recent call last):
+  File "D:\AgenticAI\HR Policy Assistant\.venv\Lib\site-packages\urllib3\connectionpool.py", line 783, in urlopen
+    response = self._make_request(
+        conn,
+    ...<10 lines>...
+        **response_kw,
+    )
+  File "D:\AgenticAI\HR Policy Assistant\.venv\Lib\site-packages\urllib3\connectionpool.py", line 540, in _make_request
+    response = conn.getresponse()
+  File "D:\AgenticAI\HR Policy Assistant\.venv\Lib\site-packages\urllib3\connection.py", line 664, in getresponse
+    httplib_response = super().getresponse()
+  File "C:\Users\Shivam\AppData\Local\Programs\Python\Python313\Lib\http\client.py", line 1459, in getresponse
+    response.begin()
+    ~~~~~~~~~~~~~~^^
+  File "C:\Users\Shivam\AppData\Local\Programs\Python\Python313\Lib\http\client.py", line 336, in begin
+    version, status, reason = self._read_status()
+                              ~~~~~~~~~~~~~~~~~^^
+  File "C:\Users\Shivam\AppData\Local\Programs\Python\Python313\Lib\http\client.py", line 297, in _read_status
+    line = str(self.fp.readline(_MAXLINE + 1), "iso-8859-1")
+               ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^
+  File "C:\Users\Shivam\AppData\Local\Programs\Python\Python313\Lib\socket.py", line 723, in readinto
+    return self._sock.recv_into(b)
+           ~~~~~~~~~~~~~~~~~~~~^^^
+  File "C:\Users\Shivam\AppData\Local\Programs\Python\Python313\Lib\ssl.py", line 1304, in recv_into
+    return self.read(nbytes, buffer)
+           ~~~~~~~~~^^^^^^^^^^^^^^^^
+  File "C:\Users\Shivam\AppData\Local\Programs\Python\Python313\Lib\ssl.py", line 1138, in read
+    return self._sslobj.read(len, buffer)
+           ~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^
+ConnectionResetError: [WinError 10054] An existing connection was forcibly closed by the remote host
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "D:\AgenticAI\HR Policy Assistant\.venv\Lib\site-packages\requests\adapters.py", line 696, in send
+    resp = conn.urlopen(
+        method=request.method,
+    ...<9 lines>...
+        chunked=chunked,
+    )
+  File "D:\AgenticAI\HR Policy Assistant\.venv\Lib\site-packages\urllib3\connectionpool.py", line 837, in urlopen
+    retries = retries.increment(
+        method, url, error=new_e, _pool=self, _stacktrace=sys.exc_info()[2]
+    )
+  File "D:\AgenticAI\HR Policy Assistant\.venv\Lib\site-packages\urllib3\util\retry.py", line 519, in increment
+    raise reraise(type(error), error, _stacktrace)
+          ~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\AgenticAI\HR Policy Assistant\.venv\Lib\site-packages\urllib3\util\util.py", line 38, in reraise
+    raise value.with_traceback(tb)
+  File "D:\AgenticAI\HR Policy Assistant\.venv\Lib\site-packages\urllib3\connectionpool.py", line 783, in urlopen
+    response = self._make_request(
+        conn,
+    ...<10 lines>...
+        **response_kw,
+    )
+  File "D:\AgenticAI\HR Policy Assistant\.venv\Lib\site-packages\urllib3\connectionpool.py", line 540, in _make_request
+    response = conn.getresponse()
+  File "D:\AgenticAI\HR Policy Assistant\.venv\Lib\site-packages\urllib3\connection.py", line 664, in getresponse
+    httplib_response = super().getresponse()
+  File "C:\Users\Shivam\AppData\Local\Programs\Python\Python313\Lib\http\client.py", line 1459, in getresponse
+    response.begin()
+    ~~~~~~~~~~~~~~^^
+  File "C:\Users\Shivam\AppData\Local\Programs\Python\Python313\Lib\http\client.py", line 336, in begin
+    version, status, reason = self._read_status()
+                              ~~~~~~~~~~~~~~~~~^^
+  File "C:\Users\Shivam\AppData\Local\Programs\Python\Python313\Lib\http\client.py", line 297, in _read_status
+    line = str(self.fp.readline(_MAXLINE + 1), "iso-8859-1")
+               ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^
+  File "C:\Users\Shivam\AppData\Local\Programs\Python\Python313\Lib\socket.py", line 723, in readinto
+    return self._sock.recv_into(b)
+           ~~~~~~~~~~~~~~~~~~~~^^^
+  File "C:\Users\Shivam\AppData\Local\Programs\Python\Python313\Lib\ssl.py", line 1304, in recv_into
+    return self.read(nbytes, buffer)
+           ~~~~~~~~~^^^^^^^^^^^^^^^^
+  File "C:\Users\Shivam\AppData\Local\Programs\Python\Python313\Lib\ssl.py", line 1138, in read
+    return self._sslobj.read(len, buffer)
+           ~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^
+urllib3.exceptions.ProtocolError: ('Connection aborted.', ConnectionResetError(10054, 'An existing connection was forcibly closed by the remote host', None, 10054, None))
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "D:\AgenticAI\HR Policy Assistant\.venv\Lib\site-packages\langsmith\evaluation\_runner.py", line 2050, in _forward
+    fn(*args, langsmith_extra=langsmith_extra)
+    ~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\AgenticAI\HR Policy Assistant\.venv\Lib\site-packages\langsmith\run_helpers.py", line 808, in wrapper
+    function_result = run_container["context"].run(func, *args, **kwargs)
+  File "D:\AgenticAI\HR Policy Assistant\hr_assistant\evaluation.py", line 119, in target
+    answer = ask(agent, inputs["question"])
+  File "D:\AgenticAI\HR Policy Assistant\hr_assistant\pipeline.py", line 85, in ask
+    response = agent.invoke({"messages": [{"role": "user", "content": question}]})
+  File "D:\AgenticAI\HR Policy Assistant\.venv\Lib\site-packages\langgraph\pregel\main.py", line 4040, in invoke
+    for chunk in self.stream(
+                 ~~~~~~~~~~~^
+        input,
+        ^^^^^^
+    ...<11 lines>...
+        **kwargs,
+        ^^^^^^^^^
+    ):
+    ^
+  File "D:\AgenticAI\HR Policy Assistant\.venv\Lib\site-packages\langgraph\pregel\main.py", line 3088, in stream
+    for _ in runner.tick(
+             ~~~~~~~~~~~^
+        [t for t in loop.tasks.values() if not t.writes],
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    ...<2 lines>...
+        schedule_task=loop.accept_push,
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    ):
+    ^
+  File "D:\AgenticAI\HR Policy Assistant\.venv\Lib\site-packages\langgraph\pregel\_runner.py", line 215, in tick
+    run_with_retry(
+    ~~~~~~~~~~~~~~^
+        t,
+        ^^
+    ...<10 lines>...
+        },
+        ^^
+    )
+    ^
+  File "D:\AgenticAI\HR Policy Assistant\.venv\Lib\site-packages\langgraph\pregel\_retry.py", line 626, in run_with_retry
+    return task.proc.invoke(task.input, config)
+           ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^
+  File "D:\AgenticAI\HR Policy Assistant\.venv\Lib\site-packages\langgraph\_internal\_runnable.py", line 788, in invoke
+    input = context.run(step.invoke, input, config, **kwargs)
+  File "D:\AgenticAI\HR Policy Assistant\.venv\Lib\site-packages\langgraph\_internal\_runnable.py", line 476, in invoke
+    ret = self.func(*args, **kwargs)
+  File "D:\AgenticAI\HR Policy Assistant\.venv\Lib\site-packages\langgraph\prebuilt\tool_node.py", line 844, in _func
+    outputs = list(
+        executor.map(self._run_one, tool_calls, input_types, tool_runtimes)
+    )
+  File "C:\Users\Shivam\AppData\Local\Programs\Python\Python313\Lib\concurrent\futures\_base.py", line 625, in result_iterator
+    yield _result_or_cancel(fs.pop())
+          ~~~~~~~~~~~~~~~~~^^^^^^^^^^
+  File "C:\Users\Shivam\AppData\Local\Programs\Python\Python313\Lib\concurrent\futures\_base.py", line 318, in _result_or_cancel
+    return fut.result(timeout)
+           ~~~~~~~~~~^^^^^^^^^
+  File "C:\Users\Shivam\AppData\Local\Programs\Python\Python313\Lib\concurrent\futures\_base.py", line 460, in result
+    return self.__get_result()
+           ~~~~~~~~~~~~~~~~~^^
+  File "C:\Users\Shivam\AppData\Local\Programs\Python\Python313\Lib\concurrent\futures\_base.py", line 402, in __get_result
+    raise self._exception
+  File "C:\Users\Shivam\AppData\Local\Programs\Python\Python313\Lib\concurrent\futures\thread.py", line 59, in run
+    result = self.fn(*self.args, **self.kwargs)
+  File "D:\AgenticAI\HR Policy Assistant\.venv\Lib\site-packages\langchain_core\runnables\config.py", line 650, in _wrapped_fn
+    return contexts.pop().run(fn, *args)
+           ~~~~~~~~~~~~~~~~~~^^^^^^^^^^^
+  File "D:\AgenticAI\HR Policy Assistant\.venv\Lib\site-packages\langgraph\prebuilt\tool_node.py", line 1077, in _run_one
+    return self._execute_tool_sync(tool_request, input_type, config)
+           ~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\AgenticAI\HR Policy Assistant\.venv\Lib\site-packages\langgraph\prebuilt\tool_node.py", line 1037, in _execute_tool_sync
+    content = _handle_tool_error(e, flag=self._handle_tool_errors)
+  File "D:\AgenticAI\HR Policy Assistant\.venv\Lib\site-packages\langgraph\prebuilt\tool_node.py", line 456, in _handle_tool_error
+    content = flag(e)  # type: ignore [assignment, call-arg]
+  File "D:\AgenticAI\HR Policy Assistant\.venv\Lib\site-packages\langgraph\prebuilt\tool_node.py", line 413, in _default_handle_tool_errors
+    raise e
+  File "D:\AgenticAI\HR Policy Assistant\.venv\Lib\site-packages\langgraph\prebuilt\tool_node.py", line 980, in _execute_tool_sync
+    response = tool.invoke(call_args, config)
+  File "D:\AgenticAI\HR Policy Assistant\.venv\Lib\site-packages\langchain_core\tools\base.py", line 765, in invoke
+    return self.run(tool_input, **kwargs)
+           ~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\AgenticAI\HR Policy Assistant\.venv\Lib\site-packages\langchain_core\tools\base.py", line 1133, in run
+    raise error_to_raise
+  File "D:\AgenticAI\HR Policy Assistant\.venv\Lib\site-packages\langchain_core\tools\base.py", line 1099, in run
+    response = context.run(self._run, *tool_args, **tool_kwargs)
+  File "D:\AgenticAI\HR Policy Assistant\.venv\Lib\site-packages\langchain_core\tools\structured.py", line 152, in _run
+    return self.func(*args, **kwargs)
+           ~~~~~~~~~^^^^^^^^^^^^^^^^^
+  File "D:\AgenticAI\HR Policy Assistant\hr_assistant\tools.py", line 17, in search_hr_policy
+    matching_chunks = retriever.invoke(question)
+  File "D:\AgenticAI\HR Policy Assistant\.venv\Lib\site-packages\langchain_core\retrievers.py", line 222, in invoke
+    result = self._get_relevant_documents(
+        input, run_manager=run_manager, **kwargs_
+    )
+  File "D:\AgenticAI\HR Policy Assistant\.venv\Lib\site-packages\langchain_core\vectorstores\base.py", line 1046, in _get_relevant_documents
+    docs = self.vectorstore.similarity_search(query, **kwargs_)
+  File "D:\AgenticAI\HR Policy Assistant\.venv\Lib\site-packages\langchain_pinecone\vectorstores.py", line 676, in similarity_search
+    docs_and_scores = self.similarity_search_with_score(
+        query, k=k, filter=filter, namespace=namespace, **kwargs
+    )
+  File "D:\AgenticAI\HR Policy Assistant\.venv\Lib\site-packages\langchain_pinecone\vectorstores.py", line 543, in similarity_search_with_score
+    self._embedding.embed_query(query),
+    ~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^
+  File "D:\AgenticAI\HR Policy Assistant\.venv\Lib\site-packages\langchain_community\embeddings\jina.py", line 109, in embed_query
+    return self._embed([text])[0]
+           ~~~~~~~~~~~^^^^^^^^
+  File "D:\AgenticAI\HR Policy Assistant\.venv\Lib\site-packages\langchain_community\embeddings\jina.py", line 79, in _embed
+    resp = self.session.post(
+           ~~~~~~~~~~~~~~~~~^
+        JINA_API_URL, json={"input": input, "model": self.model_name}
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    ).json()
+    ^
+  File "D:\AgenticAI\HR Policy Assistant\.venv\Lib\site-packages\requests\sessions.py", line 712, in post
+    return self.request("POST", url, data=data, json=json, **kwargs)
+           ~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\AgenticAI\HR Policy Assistant\.venv\Lib\site-packages\requests\sessions.py", line 651, in request
+    resp = self.send(prep, **send_kwargs)
+  File "D:\AgenticAI\HR Policy Assistant\.venv\Lib\site-packages\requests\sessions.py", line 784, in send
+    r = adapter.send(request, **kwargs)
+  File "D:\AgenticAI\HR Policy Assistant\.venv\Lib\site-packages\requests\adapters.py", line 711, in send
+    raise ConnectionError(err, request=request)
+requests.exceptions.ConnectionError: ('Connection aborted.', ConnectionResetError(10054, 'An existing connection was forcibly closed by the remote host', None, 10054, None))
+During task with name 'tools' and id '50f14c30-0ca6-9d60-e9a2-d22dac7e4a48'
+2026-12-16 20:31:13,200 | INFO | httpx2 | HTTP Request: POST https://api.portkey.ai/v1/chat/completions "HTTP/1.1 401 Unauthorized"
+2026-12-16 20:31:13,229 | ERROR | langsmith.evaluation._runner | Error running evaluator <DynamicRunEvaluator _wrapped_evaluator> on run 01a27f5f-25d6-742b-a595-c387df176f55: OpenAIAuthenticationError('Error code: 401 - Portkey Error: Invalid API Key. Error Code: 03')
+Traceback (most recent call last):
+  File "D:\AgenticAI\HR Policy Assistant\.venv\Lib\site-packages\langchain_openai\chat_models\base.py", line 2034, in _generate
+    self.root_client.chat.completions.with_raw_response.parse(**payload)
+    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^
+  File "D:\AgenticAI\HR Policy Assistant\.venv\Lib\site-packages\openai\_legacy_response.py", line 368, in wrapped
+    return cast(LegacyAPIResponse[R], func(*args, **kwargs))
+                                      ~~~~^^^^^^^^^^^^^^^^^
+  File "D:\AgenticAI\HR Policy Assistant\.venv\Lib\site-packages\openai\resources\chat\completions\completions.py", line 176, in parse
+    return parse(
+        self,
+    ...<39 lines>...
+        timeout=timeout,
+    )
+  File "D:\AgenticAI\HR Policy Assistant\.venv\Lib\site-packages\openai\lib\_chat_completion_resources.py", line 101, in parse
+    return resource._post(
+           ~~~~~~~~~~~~~~^
+        "/chat/completions",
+        ^^^^^^^^^^^^^^^^^^^^
+    ...<53 lines>...
+        stream=False,
+        ^^^^^^^^^^^^^
+    )
+    ^
+  File "D:\AgenticAI\HR Policy Assistant\.venv\Lib\site-packages\openai\_base_client.py", line 1640, in post
+    return cast(ResponseT, self.request(cast_to, opts, stream=stream, stream_cls=stream_cls))
+                           ~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\AgenticAI\HR Policy Assistant\.venv\Lib\site-packages\openai\_base_client.py", line 1251, in request
+    result, response = self._request_with_retries(
+                       ~~~~~~~~~~~~~~~~~~~~~~~~~~^
+        cast_to, options, stream=stream, stream_cls=stream_cls, observation=observation
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+  File "D:\AgenticAI\HR Policy Assistant\.venv\Lib\site-packages\openai\_base_client.py", line 1399, in _request_with_retries
+    raise self._make_status_error_from_response(err.response) from None
+openai.AuthenticationError: Error code: 401 - Portkey Error: Invalid API Key. Error Code: 03
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "D:\AgenticAI\HR Policy Assistant\.venv\Lib\site-packages\langsmith\evaluation\_runner.py", line 1704, in _run_evaluators
+    evaluator_response = evaluator.evaluate_run(  # type: ignore[call-arg]
+        run=run,
+        example=example,
+        evaluator_run_id=evaluator_run_id,
+    )
+  File "D:\AgenticAI\HR Policy Assistant\.venv\Lib\site-packages\langsmith\evaluation\evaluator.py", line 353, in evaluate_run
+    result = self.func(
+        run,
+        example,
+        langsmith_extra={"run_id": evaluator_run_id, "metadata": metadata},
+    )
+  File "D:\AgenticAI\HR Policy Assistant\.venv\Lib\site-packages\langsmith\run_helpers.py", line 808, in wrapper
+    function_result = run_container["context"].run(func, *args, **kwargs)
+  File "D:\AgenticAI\HR Policy Assistant\.venv\Lib\site-packages\langsmith\evaluation\evaluator.py", line 735, in wrapper
+    return func(*args, **kwargs)
+  File "D:\AgenticAI\HR Policy Assistant\.venv\Lib\site-packages\openevals\llm.py", line 652, in _wrapped_evaluator
+    res = _run_evaluator_untyped(
+        run_name=run_name,
+    ...<7 lines>...
+        **kwargs,
+    )
+  File "D:\AgenticAI\HR Policy Assistant\.venv\Lib\site-packages\openevals\utils.py", line 296, in _run_evaluator_untyped
+    results = _run_scorer(**kwargs)
+  File "D:\AgenticAI\HR Policy Assistant\.venv\Lib\site-packages\langsmith\run_helpers.py", line 808, in wrapper
+    function_result = run_container["context"].run(func, *args, **kwargs)
+  File "D:\AgenticAI\HR Policy Assistant\.venv\Lib\site-packages\openevals\utils.py", line 209, in _run_scorer
+    score = scorer(**kwargs)
+  File "D:\AgenticAI\HR Policy Assistant\.venv\Lib\site-packages\openevals\llm.py", line 295, in get_score
+    response = judge_with_structured_output.invoke(normalized_messages)  # type: ignore
+  File "D:\AgenticAI\HR Policy Assistant\.venv\Lib\site-packages\langchain_core\runnables\base.py", line 3478, in invoke
+    input_ = context.run(step.invoke, input_, config, **kwargs)
+  File "D:\AgenticAI\HR Policy Assistant\.venv\Lib\site-packages\langchain_core\runnables\base.py", line 6006, in invoke
+    return self.bound.invoke(
+           ~~~~~~~~~~~~~~~~~^
+        input,
+        ^^^^^^
+        self._merge_configs(config),
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+        **{**self.kwargs, **kwargs},
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+  File "D:\AgenticAI\HR Policy Assistant\.venv\Lib\site-packages\langchain_core\language_models\chat_models.py", line 581, in invoke
+    self.generate_prompt(
+    ~~~~~~~~~~~~~~~~~~~~^
+        [self._convert_input(input)],
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    ...<6 lines>...
+        **kwargs,
+        ^^^^^^^^^
+    ).generations[0][0],
+    ^
+  File "D:\AgenticAI\HR Policy Assistant\.venv\Lib\site-packages\langchain_core\language_models\chat_models.py", line 2099, in generate_prompt
+    return self.generate(prompt_messages, stop=stop, callbacks=callbacks, **kwargs)
+           ~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\AgenticAI\HR Policy Assistant\.venv\Lib\site-packages\langchain_core\language_models\chat_models.py", line 1839, in generate
+    self._generate_with_cache(
+    ~~~~~~~~~~~~~~~~~~~~~~~~~^
+        m,
+        ^^
+    ...<2 lines>...
+        **kwargs,
+        ^^^^^^^^^
+    )
+    ^
+  File "D:\AgenticAI\HR Policy Assistant\.venv\Lib\site-packages\langchain_core\language_models\chat_models.py", line 2256, in _generate_with_cache
+    result = self._generate(
+        messages, stop=stop, run_manager=run_manager, **kwargs
+    )
+  File "D:\AgenticAI\HR Policy Assistant\.venv\Lib\site-packages\langchain_openai\chat_models\base.py", line 2076, in _generate
+    _handle_openai_api_error(e)
+    ~~~~~~~~~~~~~~~~~~~~~~~~^^^
+  File "D:\AgenticAI\HR Policy Assistant\.venv\Lib\site-packages\langchain_openai\chat_models\base.py", line 760, in _handle_openai_api_error
+    raise OpenAIAuthenticationError(
+        message=e.message, response=e.response, body=e.body
+    ) from e
+langchain_openai.chat_models.base.OpenAIAuthenticationError: Error code: 401 - Portkey Error: Invalid API Key. Error Code: 03
+2026-12-16 20:31:13,241 | ERROR | langsmith.evaluation._runner | Error running evaluator <DynamicRunEvaluator groundedness_evaluator> on run 01a27f5f-25d6-742b-a595-c387df176f55: KeyError('answer')
+Traceback (most recent call last):
+  File "D:\AgenticAI\HR Policy Assistant\.venv\Lib\site-packages\langsmith\evaluation\_runner.py", line 1704, in _run_evaluators
+    evaluator_response = evaluator.evaluate_run(  # type: ignore[call-arg]
+        run=run,
+        example=example,
+        evaluator_run_id=evaluator_run_id,
+    )
+  File "D:\AgenticAI\HR Policy Assistant\.venv\Lib\site-packages\langsmith\evaluation\evaluator.py", line 353, in evaluate_run
+    result = self.func(
+        run,
+        example,
+        langsmith_extra={"run_id": evaluator_run_id, "metadata": metadata},
+    )
+  File "D:\AgenticAI\HR Policy Assistant\.venv\Lib\site-packages\langsmith\run_helpers.py", line 808, in wrapper
+    function_result = run_container["context"].run(func, *args, **kwargs)
+  File "D:\AgenticAI\HR Policy Assistant\.venv\Lib\site-packages\langsmith\evaluation\evaluator.py", line 735, in wrapper
+    return func(*args, **kwargs)
+  File "D:\AgenticAI\HR Policy Assistant\hr_assistant\evaluation.py", line 139, in groundedness_evaluator
+    return groundedness_judge(outputs={"answer": outputs["answer"]}, context=outputs["context"])
+                                                 ~~~~~~~^^^^^^^^^^
+KeyError: 'answer'
