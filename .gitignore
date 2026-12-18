@@ -1,4 +1,5 @@
 .env
+.env.docker
 
 # Local FAISS backup / generated vector data
 vectorstore/
